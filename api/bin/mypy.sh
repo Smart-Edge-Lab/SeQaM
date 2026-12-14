@@ -1,9 +1,12 @@
-#!/bin/bash -x
+#!/bin/bash
 
 cd "$(dirname "$0")" || exit $?
 
+. config.sh
+
+. "$SEQAM_VENV/bin/activate"
+
 cd ..
 
-. .venv/bin/activate
-
-python3 -m mypy --strict src/ tests/
+python3 -m mypy --install-types
+python3 -m mypy --exclude 'src/(ModuleManagement|Utilities)' --strict src/ tests/

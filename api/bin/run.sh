@@ -1,19 +1,15 @@
 #!/bin/bash -x
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit $?
 
 ./install.sh
 . config.sh
+./venv.sh
 
 cd ..
 
-. .venv/bin/activate
-
-pip install -r requirements.txt
-pip install --force-reinstall ../common/dist/seqam_data_fh_dortmund_project_emulate-0.0.1-py3-none-any.whl
-
-cd src/edpapi_fh_dortmund_project_emulate
+. "$SEQAM_VENV/bin/activate"
 
 export API_HOST="localhost"
 
-fastapi dev --port ${API_PORT}
+python3 src/edpapi_fh_dortmund_project_emulate/app.py

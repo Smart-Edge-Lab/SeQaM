@@ -38,6 +38,9 @@ Have you considered any technology that can help to achieve this?
 
 3.  Add the `Request` label to the issue.
 
+4. Share the link to your public gitlab repository where you have implemented the code to be used during feature implementation (without this, the request cannot be processed).
+
+5. Once your request has been processed and confirmed, a Jira ticket will be created to it and we will get back to you to provide a implementation time (approx).
 
 ## Reporting a Bug
 
@@ -53,27 +56,83 @@ Bugs are reported via issues but MUST be properly formated to be taken into cons
 Describe the bug you have found. Add a detailed explanation of the context and any observation.
 
 **How to replicate**
-Detail what you have done twhen the bug appeared. Provide instructions to be able to replicate it.
+Detail what you have done when the bug appeared. Provide instructions to be able to replicate it.
+Steps to reproduce the behavior:
+1. Go to '...'
+2. Click on '...'
+3. Run command '...'
+4. See error
+
+**Expected Behavior**
+A clear and concise description of what you expected to happen.
+
+**Actual Behavior**
+What actually happens instead of the expected behavior.
 
 **Possible Solutions**  
-Have you considered any solution can help to fix the bug?
+Have you considered any solution that can help to fix the bug?
+
+**Screenshots / Logs**
+If applicable, add screenshots, console logs, or error messages to help explain your problem.
+
+**Environment**
+Describe your environment, what version of the platform you are using, what is the set-up you implemented, etc.
+Add any other context about the problem here (e.g., network setup, specific configuration, dependency versions, etc.).
 
 -------------------------------------
 
 3.  Add the `Bug` label to the issue.
+4. Once your bug has been processed and confirmed, a Jira ticket will be created to it.
 
+## Git Branching Model
+
+This project uses a branching model based on GitFlow. The main branches are:
+
+- `main`: This branch contains production-ready code. Direct commits to this branch are not allowed.
+- `dev`: This is the main development branch. All new feature branches should be created from `dev`. When a feature is complete, it is merged back into `dev`.
+
+### Feature Branches
+
+For new features or bug fixes, create a branch from `dev` using the Jira ticket number.
+
+- **New Features**: `feat/<ticket-number>` (e.g., `feat/EAS-14`)
+- **Bug Fixes**: `bugfix/<ticket-number>` (e.g., `bugfix/EAS-15`)
+
+## Project Structure
+
+To maintain a consistent structure, please follow these guidelines when adding new features to the API:
+
+### API Routes
+
+- All new API endpoints (routes) should be added to `api/src/edpapi_fh_dortmund_project_emulate/app.py`. This file serves as the central router for the application.
+
+### Services
+
+- **Create a new feature module**: For a new feature, create a new directory under `api/src/edpapi_fh_dortmund_project_emulate/<feature_name>/`.
+- **Service Implementation**: Inside the new directory, create your service file (e.g., `<feature_name>_service.py`).
+- **Abstract Base Class (Optional)**: If the service design can benefit from abstraction, define an interface in `<feature_name>/<FeatureName>Service.py`.
+- **Service Instantiation**: Instantiate your new service in `api/src/edpapi_fh_dortmund_project_emulate/app.py` and ensure its dependencies are injected correctly.
+
+### Pydantic Models
+
+- **Feature-specific models**: If a model is only used by a single feature, place it within that feature's module directory (e.g., `api/src/edpapi_fh_dortmund_project_emulate/<feature_name>/models.py`).
+- **Shared models**: If a model needs to be shared across multiple components, add it to the shared data packages located in `common/src/seqam_data_fh_dortmund_project_emulate/`.
 
 ## Contribution Methodology
 
-Open and considered issues will be put in the backlog and labeled by the `Backlog` label.
+Open and considered issues will be put in the backlog and labeled by the `Backlog` label. Tickets from Jira will be then assigned in Sprints based on their priority.
 
-Please select only one issue at the time and assign yourself to solve it. 
+Please select only one ticket at the time and assign yourself to solve it. 
 
-Depending on the complexity of the issue, several internal tasks can be created. The person solving the issue must create the tasks. As a guideline, try to calculate that each task does not take longer than 5 days to be solved.  Individual tasks must also be marked as completed.
+Depending on the complexity of the ticket, several subtasks can be created. The person solving the issue must create the subtasks. As a guideline, try to calculate that each subtask does not take longer than 2 days to be solved.  Once, finished, tickets must be set to `Under-test` state. Afterwards, they can be marked as `Completed` or go back to `On-progress`.
 
-1. Assign the label `On-progress` to your issue
+1. Assign the label `On-progress` to your issue.
 
-2. Create a branch for the issue (keep the default name).
+2. Create a branch from the `dev` branch using the naming convention defined above. You can use the provided script:
+   ```bash
+   ./scripts/new-dev-branch.sh <branch-name>
+   ```
+   Replace `<branch-name>` with your branch name (e.g., `feat/EAS-14`).
 
 3. Before implementing the code consider that every single piece of code change/incorporation/optimization/etc. in this repo is to be done following the next steps:  
 
@@ -81,8 +140,8 @@ Depending on the complexity of the issue, several internal tasks can be created.
 * Make commits for small changes, dont make only one commit for the complete issue (unless it was extremely simple). Finally, make sure to commit your changes in the branch you have created.
 * Once finished with the issue, assign the label `For-approval` to it. 
 * Do not create the merge request until you have notified about it to the main developer (Iurii)
-* Create the merge request 
-* Implement all requested changes
+* Create the merge request to merge your branch into `dev`.
+* Implement all requested changes.
 
 _Important: DO NOT merge a branch without prior confirmation and approval of other members._
 

@@ -1,8 +1,5 @@
 # SeQaM API
 
-run
-```bash
-api/bin/add-private-docker-registry.sh
-```
+## Requirements
+use Signoz v0.78.0
 
-regardless of your current working directory.

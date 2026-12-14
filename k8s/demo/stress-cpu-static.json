@@ -1,0 +1,17 @@
+{
+  "experiment_name": "CPU Load test",
+  "start_timestamp": null,
+  "end_timestamp": null,
+  "eventList": [
+    {
+      "command": "cpu_load src_device_type:server src_device_name:node-pool0-0 time:120s load:70 pods:10 cores:0",
+      "executionTime": 0
+    },
+    {
+      "command": "cpu_load src_device_type:server src_device_name:node-pool0-1 time:120s load:70 pods:10 cores:0",
+      "executionTime": 0
+    }
+  ],
+  "experiment_context": null,
+  "execute_immediately": true
+}

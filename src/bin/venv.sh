@@ -1,12 +1,15 @@
-#!/bin/bash -x
+#!/bin/bash
 
 cd "$(dirname "$0")"
 
-cd ../main/Central
+../../api/bin/venv.sh
 
-python -m venv .venv || exit $?
+. ../../api/bin/config.sh
 
-. .venv/bin/activate
+. "$SEQAM_VENV/bin/activate"
 
-pip install -r build/requirements.txt
-pip install -r ../../../api/requirements-test.txt
+cd ../main/Central || exit $?
+
+pip install -r ../../../api/requirements-test.txt || exit $?
+pip install -r ../../../src/main/Network/seqam-net-spy/requirements.txt || exit $?
+pip install -r ../../../src/main/Distributed/requirements.txt || exit $?

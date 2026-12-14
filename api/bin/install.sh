@@ -6,17 +6,12 @@ cd "$(dirname "$0")"
 
 cd ../..
 
-if [ -f $SEQAM_CONFIG_PATH/ModuleConfig.json ]
-then
-  echo Config is already installed on $SEQAM_CONFIG_PATH
-else
-  echo Installing configuration on $SEQAM_CONFIG_PATH
-  mkdir -p "$SEQAM_CONFIG_PATH"
-  cp src/main/Central/Configuration/* $SEQAM_CONFIG_PATH
-fi
+echo Installing configuration on $SEQAM_CONFIG_PATH
+mkdir -p "$SEQAM_CONFIG_PATH"
+# -n: never overwrite configuration files the user already has
+cp -n src/main/Central/Configuration/* "$SEQAM_CONFIG_PATH"
 
-OPENSSH_PRIVATE_KEY=$SEQAM_CONFIG_PATH/ecdsa
-OPENSSH_PUB_KEY=api/src/edpapi_fh_dortmund_project_emulate/static/ecdsa.pub
+OPENSSH_PRIVATE_KEY="$SEQAM_CONFIG_PATH/ecdsa"
 
 if [ -f $OPENSSH_PRIVATE_KEY ]
 then
@@ -24,6 +19,5 @@ then
 else
   ssh-keygen -q -t ecdsa -N '' -f $OPENSSH_PRIVATE_KEY <<<y >/dev/null 2>&1
   chmod 600 $OPENSSH_PRIVATE_KEY
-  mv ${OPENSSH_PRIVATE_KEY}.pub $OPENSSH_PUB_KEY
   echo OpenSsh key pair was generated
 fi

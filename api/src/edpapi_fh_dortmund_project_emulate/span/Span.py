@@ -1,22 +1,11 @@
-from typing import Any
-
-from pydantic import BaseModel
+from enum import Enum
 
 
-class Span(BaseModel):
-    trace_id: str
-    span_id: str
-    name: str | None
-    timestamp: int
-    duration: int
-    tags: dict[str, Any]
-
-
-class SpanStatistics(BaseModel):
-    name: str
-    min_duration: float
-    avg_duration: float
-    max_duration: float
-    count: int
-    extra_statistics: dict[str, Any] | None = None
-    raw_data: list[Span] | None = None
+class StatisticsMeasure(str, Enum):
+    mean = "mean"
+    std = "std"
+    min = "min"
+    per_25 = "25%"
+    per_50 = "50%"
+    per_75 = "75%"
+    max = "max"

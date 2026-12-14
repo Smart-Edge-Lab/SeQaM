@@ -1,0 +1,12 @@
+UBUNTU_SERVER_ISO="${HOME}/Downloads/soft/ubuntu-25.04-live-server-amd64.iso"
+UBUNTU_DESKTOP_ISO="${HOME}/Downloads/soft/ubuntu-25.04-desktop-amd64.iso"
+PLATFORM_BIN_DISTRIB="seqam-bin-v0.30.0-20250515.tgz"
+PLATFORM_BIN_DISTRIB_PATH="${HOME}/${PLATFORM_BIN_DISTRIB}"
+PLATFROM_FOLDER="seqam"
+SSH_USER="u"
+
+ROME_DEMO_DISTRIB="rome-demo-0.4.1.tgz"
+ROME_DEMO_DISTRIB_PATH="$HOME/$ROME_DEMO_DISTRIB"
+ROME_DEMO_FOLDER="rome-demo"
+ROME_DEMO_SERVER_IMAGE="$HOME/rome-demo.tar.gz"
+VM_DATA_PATH="."

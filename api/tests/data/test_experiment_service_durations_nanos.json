@@ -6,36 +6,59 @@
     "indexes": [
       0
     ],
+    "energy_consumption": [],
+    "metrics": [],
+    "router_metrics": [],
+    "net_spy_metrics": [],
+    "five_g_ue_status": [],
+    "five_g_ue_rtt": [],
+    "wifi_metrics": [],
     "start_time": 1728298110334,
     "end_time": 1728298111330,
     "span_statistics": [],
+    "clock_drifts": [],
     "duration": 996
   },
   {
     "commands": [
       "cpu_load comment:partition-point=1 time:5s load:10 src_device_type:ue src_device_name:ue001 mode:inc load_min:10 load_max:99 load_step:10 time_step:1 cores:5",
-      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv001 destination_host:172.22.174.190"
+      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv001"
     ],
     "indexes": [
       0,
       1
     ],
+    "energy_consumption": [],
+    "metrics": [],
+    "router_metrics": [],
+    "net_spy_metrics": [],
+    "five_g_ue_status": [],
+    "five_g_ue_rtt": [],
+    "wifi_metrics": [],
     "start_time": 1728298111330,
     "end_time": 1728298111352,
     "span_statistics": [],
+    "clock_drifts": [],
     "duration": 22
   },
   {
     "commands": [
       "cpu_load comment:partition-point=1 time:5s load:10 src_device_type:ue src_device_name:ue001 mode:inc load_min:10 load_max:99 load_step:10 time_step:1 cores:5",
-      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv001 destination_host:172.22.174.190",
-      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv002 destination_host:192.168.122.194"
+      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv001",
+      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv002"
     ],
     "indexes": [
       0,
       1,
       2
     ],
+    "energy_consumption": [],
+    "metrics": [],
+    "router_metrics": [],
+    "net_spy_metrics": [],
+    "five_g_ue_status": [],
+    "five_g_ue_rtt": [],
+    "wifi_metrics": [],
     "start_time": 1728298111352,
     "end_time": 1728298115650,
     "span_statistics": [
@@ -57,7 +80,9 @@
         },
         "raw_data": [
           {
+            "app_name": null,
             "trace_id": "000000000000000054dfbf42358775ad",
+            "parent_span_id": null,
             "span_id": "3d74b21c1538fab0",
             "name": "SQL SELECT",
             "timestamp": 1728298115217,
@@ -65,7 +90,9 @@
             "tags": {}
           },
           {
+            "app_name": null,
             "trace_id": "00000000000000002304a16bbb4a6a5f",
+            "parent_span_id": null,
             "span_id": "16982c958dffa980",
             "name": "SQL SELECT",
             "timestamp": 1728298114499,
@@ -73,7 +100,9 @@
             "tags": {}
           },
           {
+            "app_name": null,
             "trace_id": "00000000000000005db0f8747b1b575e",
+            "parent_span_id": null,
             "span_id": "1c2856dab26bcd1c",
             "name": "SQL SELECT",
             "timestamp": 1728298114349,
@@ -81,7 +110,9 @@
             "tags": {}
           },
           {
+            "app_name": null,
             "trace_id": "00000000000000002085d72c041eb426",
+            "parent_span_id": null,
             "span_id": "587446c96e565f10",
             "name": "SQL SELECT",
             "timestamp": 1728298112630,
@@ -89,7 +120,9 @@
             "tags": {}
           },
           {
+            "app_name": null,
             "trace_id": "00000000000000002f5f77e087216eb5",
+            "parent_span_id": null,
             "span_id": "6900e18f95989201",
             "name": "SQL SELECT",
             "timestamp": 1728298111922,
@@ -97,7 +130,9 @@
             "tags": {}
           },
           {
+            "app_name": null,
             "trace_id": "00000000000000002827e23bf9a6dbed",
+            "parent_span_id": null,
             "span_id": "70ef03d9c58b6bb8",
             "name": "SQL SELECT",
             "timestamp": 1728298111882,
@@ -107,17 +142,25 @@
         ]
       }
     ],
+    "clock_drifts": [],
     "duration": 4298
   },
   {
     "commands": [
-      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv001 destination_host:172.22.174.190",
-      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv002 destination_host:192.168.122.194"
+      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv001",
+      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv002"
     ],
     "indexes": [
       1,
       2
     ],
+    "energy_consumption": [],
+    "metrics": [],
+    "router_metrics": [],
+    "net_spy_metrics": [],
+    "five_g_ue_status": [],
+    "five_g_ue_rtt": [],
+    "wifi_metrics": [],
     "start_time": 1728298115650,
     "end_time": 1728298121340,
     "span_statistics": [
@@ -139,7 +182,9 @@
         },
         "raw_data": [
           {
+            "app_name": null,
             "trace_id": "0000000000000000485d5e3281bdb19d",
+            "parent_span_id": null,
             "span_id": "09443d72215aac3b",
             "name": "SQL SELECT",
             "timestamp": 1728298121053,
@@ -147,7 +192,9 @@
             "tags": {}
           },
           {
+            "app_name": null,
             "trace_id": "0000000000000000535daf164a234cc3",
+            "parent_span_id": null,
             "span_id": "378eca99426a6dc3",
             "name": "SQL SELECT",
             "timestamp": 1728298120851,
@@ -155,7 +202,9 @@
             "tags": {}
           },
           {
+            "app_name": null,
             "trace_id": "0000000000000000242336f845f1e766",
+            "parent_span_id": null,
             "span_id": "12542eb361feef54",
             "name": "SQL SELECT",
             "timestamp": 1728298118863,
@@ -163,7 +212,9 @@
             "tags": {}
           },
           {
+            "app_name": null,
             "trace_id": "0000000000000000329f35bf26bd29b8",
+            "parent_span_id": null,
             "span_id": "3c0bbc06911bc212",
             "name": "SQL SELECT",
             "timestamp": 1728298118591,
@@ -171,7 +222,9 @@
             "tags": {}
           },
           {
+            "app_name": null,
             "trace_id": "00000000000000002bd993f332ca6c5b",
+            "parent_span_id": null,
             "span_id": "1fb7509bb8708e47",
             "name": "SQL SELECT",
             "timestamp": 1728298117347,
@@ -179,7 +232,9 @@
             "tags": {}
           },
           {
+            "app_name": null,
             "trace_id": "00000000000000002a38d632b4deb8ca",
+            "parent_span_id": null,
             "span_id": "468388df3cf39a67",
             "name": "SQL SELECT",
             "timestamp": 1728298116843,
@@ -189,18 +244,27 @@
         ]
       }
     ],
+    "clock_drifts": [],
     "duration": 5690
   },
   {
     "commands": [
-      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv002 destination_host:192.168.122.194"
+      "network_load time:10s load:10 src_device_type:ue src_device_name:ue002 dst_device_type:server dst_device_name:srv002"
     ],
     "indexes": [
       2
     ],
+    "energy_consumption": [],
+    "metrics": [],
+    "router_metrics": [],
+    "net_spy_metrics": [],
+    "five_g_ue_status": [],
+    "five_g_ue_rtt": [],
+    "wifi_metrics": [],
     "start_time": 1728298121340,
     "end_time": 1728298121366,
     "span_statistics": [],
+    "clock_drifts": [],
     "duration": 26
   }
 ]

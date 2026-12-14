@@ -15,11 +15,11 @@ class JsonReaderTest(unittest.TestCase):
         os.environ.pop('EXPERIMENT_DISPATCHER_HOST', None)
         os.environ.pop('EVENT_ORCHESTRATOR_PORT', None)
         os.environ.pop('EVENT_ORCHESTRATOR_HOST', None)
-        self.json_reader = JsonReader(os.path.join(dir_path, '../main/Central/Configuration/ModuleConfig.json'))
+        self.json_reader = JsonReader(os.path.join(dir_path, 'data/json_reader_config.json'))
 
     def test_uses_defaults(self):
         res = self.json_reader.readFile()
-        DEFAULT_HOST = "172.22.174.157"
+        DEFAULT_HOST = "10.20.174.157"
         self.assertEqual({
             "modules":
                 [
@@ -116,6 +116,6 @@ class JsonReaderTest(unittest.TestCase):
         self.assertEqual(9999, res['modules'][1]['command_translator']['port'])  # add assertion here
 
     def test_substitutes_host(self):
-        os.environ['COMMAND_TRANSLATOR_HOST'] = '172.23.34.5'
+        os.environ['COMMAND_TRANSLATOR_HOST'] = '10.23.34.5'
         res = self.json_reader.readFile()
-        self.assertEqual('172.23.34.5', res['modules'][1]['command_translator']['host'])  # add assertion here
+        self.assertEqual('10.23.34.5', res['modules'][1]['command_translator']['host'])  # add assertion here

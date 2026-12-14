@@ -1,0 +1,19 @@
+services:
+  small_benchmarking_pod_fh_dortmund_project_emulate:
+    build:
+      context: ..
+      dockerfile: small_benchmarking_pod_fh_dortmund_project_emulate/Dockerfile
+      args:
+        - VERSION=${VERSION}
+    image: fh-dortmund/small_benchmarking_pod_fh_dortmund_project_emulate:${VERSION}
+#    ports:
+#      - "${SEQAM_COMPONENT_PORT}:${SEQAM_COMPONENT_PORT}"
+    environment:
+      ### Please configure: ####################################
+      - SEQAM_COMPONENT_PORT=${SEQAM_COMPONENT_PORT}
+      - SEQAM_DEVICE_TYPE=${SEQAM_DEVICE_TYPE}
+      - SEQAM_DEVICE_NAME=${SEQAM_DEVICE_NAME}
+      - SEQAM_DEVICE_HOST=${SEQAM_DEVICE_HOST}
+      ##########################################################
+      - API_HOST=${API_HOST}
+      - API_PORT=${API_PORT}

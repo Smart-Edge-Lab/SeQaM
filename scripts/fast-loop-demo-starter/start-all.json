@@ -1,0 +1,15 @@
+{
+  "experiment_name": "start all",
+  "start_timestamp": 0,
+  "end_timestamp": 0,
+  "eventList": [
+    {
+      "command": "watch_device src_device_type:benchmark_client src_device_name:external interval:1000",
+      "executionTime": 0
+    },{
+      "command": "stop_module module:sap",
+      "executionTime": 0
+    }
+  ],
+  "execute_immediately": true
+}

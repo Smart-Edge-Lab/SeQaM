@@ -1,0 +1,2 @@
+Dockerfiles in the project use "FROM python:3.12-slim AS builder". There seems to be issue during the build, "version 'GLIBC_2.38' not found.
+It is required to replace this base image in dockerfile with "FROM python:3.12-slim-bookworm AS builder"

@@ -5,4 +5,4 @@ cd "$(dirname "$0")"
 ./install.sh
 . config.sh
 
-docker run --rm --name edpapi -e DATABASE_ENDPOINT="$DATABASE_ENDPOINT" -p ${API_PORT}:80 "$EDPAPI_IMAGE_NAME"
+docker run --rm --name edpapi -e DATABASE_ENDPOINT="$DATABASE_ENDPOINT" -p ${API_PORT}:${API_PORT} "$EDPAPI_IMAGE_NAME"

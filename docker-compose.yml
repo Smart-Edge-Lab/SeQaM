@@ -1,0 +1,40 @@
+# Runs the team-lead agent in a container:
+#   claude --dangerously-skip-permissions --chrome -p 'start team-lead agent'
+#
+# Usage:
+#   cp .env.example .env   # fill in secrets
+#   docker compose up --build team-lead
+#
+# Auth: either set ANTHROPIC_API_KEY in .env, or log in on the host with
+# `claude` and let the container reuse that login via the credentials mount
+# below. The API key wins when both are present.
+services:
+  team-lead:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # The command this compose file exists to run.
+    command: ["claude", "--dangerously-skip-permissions", "--chrome", "-p", "start team-lead agent"]
+    working_dir: /workspace
+    # Secrets (ANTHROPIC_API_KEY, GITLAB_TOKEN, NOTIFY_WEBHOOK_URL, ...).
+    env_file:
+      - .env
+    # No source bind-mount: the container always clones a fresh checkout into
+    # /workspace itself (docker-entrypoint.sh), so it works on its own copy
+    # rather than the host tree.
+    #
+    # The one thing we do mount is the host's Claude login, so the container
+    # does not need its own API key. The entrypoint copies it into place rather
+    # than using it directly, so token refreshes inside the container never
+    # touch the host's credentials. Harmless when ANTHROPIC_API_KEY is set (the
+    # entrypoint ignores it) or when the host has no login (mount resolves to an
+    # empty dir, which the entrypoint skips).
+    volumes:
+      - ${HOME}/.claude/.credentials.json:/run/secrets/claude-credentials.json:ro
+    # `--chrome` drives a real Chrome instance; give it a roomy shared-memory
+    # segment so pages don't crash under memory pressure.
+    shm_size: "2gb"
+    # Keep STDIN/TTY so interactive prompts (auth, approvals) still work if the
+    # agent ever needs them despite --dangerously-skip-permissions.
+    stdin_open: true
+    tty: true

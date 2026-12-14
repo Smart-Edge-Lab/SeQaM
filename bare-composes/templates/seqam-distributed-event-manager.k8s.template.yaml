@@ -1,0 +1,153 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: seqam-dem-sa
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: seqam-dem-role
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "watch", "create", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: seqam-dem-rb
+subjects:
+- kind: ServiceAccount
+  name: seqam-dem-sa
+  namespace: seqam
+roleRef:
+  kind: ClusterRole
+  name: seqam-dem-role
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: seqam-dem
+  labels:
+    app: seqam-dem
+spec:
+  selector:
+    matchLabels:
+      app: seqam-dem
+  template:
+    metadata:
+      labels:
+        app: seqam-dem
+    spec:
+      serviceAccountName: seqam-dem-sa
+      # These settings are equivalent to 'network_mode: host' and 'pid: host'
+      hostNetwork: true
+      hostPID: true
+      # This DNS policy is recommended when using hostNetwork
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+      - name: seqam-dem-container
+        image: ${SEQAM_DISTRIBUTED_EVENT_MANAGER_IMAGE_NAME}
+        env:
+          ### Configuration from docker-compose.yaml #####################
+          - name: DISTRIBUTED_EVENT_MANAGER_PORT
+            value: "9001"
+          - name: SEQAM_DEVICE_TYPE
+            value: "server"
+          # This is an improvement over the static name 'server1'.
+          # It uses the Downward API to dynamically set the name to the
+          # actual Kubernetes node the pod is running on.
+          - name: SEQAM_DEVICE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+          - name: SEQAM_DEVICE_HOST
+            valueFrom:
+              fieldRef:
+                fieldPath: status.podIP
+          - name: SEQAM_POD_NAMESPACE
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.namespace
+          - name: SEQAM_IMAGE_NAME
+            value: "${SEQAM_DISTRIBUTED_EVENT_MANAGER_IMAGE_NAME}"
+          ##################################################################
+          - name: PROCFS_PATH
+            value: "/host/proc"
+          - name: OTLP_URL
+            value: "${OTLP_URL}"
+          - name: API_HOST
+            value: "${API_HOST}"
+          - name: API_PORT
+            value: "${API_PORT}"
+          - name: SEQAM_PROXY_URL
+            value: "http://${CLUSTER_HOST}:${CLUSTER_PROXY_PORT}"
+          - name: SEQAM_K8S_CLUSTER_ID
+            value: "${SEQAM_K8S_CLUSTER_ID}"
+          - name: SPAN_SERVICE_TYPE
+            value: "${SPAN_SERVICE_TYPE}"
+        volumeMounts:
+          # Mapped from 'volumes: - /:/host:ro,rslave'
+        - name: host-root
+          mountPath: /host
+          readOnly: true
+      imagePullSecrets:
+        - name: regcred
+      # This volume definition provides the source for the mount above
+      volumes:
+      - name: host-root
+        hostPath:
+          path: /
+          type: Directory
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-exporter
+  labels:
+    app: node-exporter
+spec:
+  selector:
+    matchLabels:
+      app: node-exporter
+  template:
+    metadata:
+      labels:
+        app: node-exporter
+    spec:
+      hostNetwork: true
+      hostPID: true
+      containers:
+      - name: node-exporter
+        image: quay.io/prometheus/node-exporter:v1.8.1
+        args:
+          - "--path.procfs=/host/proc"
+          - "--path.sysfs=/host/sys"
+          - "--path.rootfs=/host/root"
+        ports:
+          - containerPort: 9100
+            hostPort: 9100
+            name: metrics
+        volumeMounts:
+        - name: proc
+          mountPath: /host/proc
+          readOnly:  true
+        - name: sys
+          mountPath: /host/sys
+          readOnly: true
+        - name: root
+          mountPath: /host/root
+          mountPropagation: HostToContainer
+          readOnly: true
+      volumes:
+      - name: proc
+        hostPath:
+          path: /proc
+      - name: sys
+        hostPath:
+          path: /sys
+      - name: root
+        hostPath:
+          path: /

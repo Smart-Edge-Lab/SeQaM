@@ -1,0 +1,10 @@
+  small_benchmarking_client_fh_dortmund_project_emulate_${SEQAM_DEVICE_NAME}_${SEQAM_DEVICE_TYPE}:
+    image: ${PRIVATE_DOCKER_REGISTRY}/small_benchmarking_client_fh_dortmund_project_emulate:${VERSION}
+    environment:
+      - SEQAM_DEVICE_TYPE=${SEQAM_DEVICE_TYPE}
+      - SEQAM_DEVICE_NAME=${SEQAM_DEVICE_NAME}
+      - SEQAM_COMPONENT_NAME=${SEQAM_DEVICE_NAME}
+      - SEQAM_DEVICE_HOST=${SEQAM_DEVICE_HOST}
+      - API_HOST=${API_HOST}
+      - API_PORT=${API_PORT}
+      - SEQAM_DEVICE_CO2_RANK=${SEQAM_DEVICE_CO2_RANK}

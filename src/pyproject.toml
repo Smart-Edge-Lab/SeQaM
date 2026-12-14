@@ -20,7 +20,18 @@ Issues = "https://git.inf.fh-dortmund.de/01/smart-edge-lab/emulate-edge-diagnost
 
 [tool.pytest.ini_options]
 pythonpath = [
-  "main/Central",
+  "../common/src",
   "main/Distributed",
   "main/Network"
 ]
+
+[tool.mypy]
+mypy_path = "$MYPY_CONFIG_FILE_DIR/../common/src:$MYPY_CONFIG_FILE_DIR/main/Distributed:$MYPY_CONFIG_FILE_DIR/main/Network"
+
+[[tool.mypy.overrides]]
+module = "pynvml"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "kubernetes.*"
+ignore_missing_imports = true

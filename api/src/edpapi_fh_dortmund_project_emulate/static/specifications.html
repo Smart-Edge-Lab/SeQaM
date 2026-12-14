@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEQAM Specifications</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="space-background"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Menu">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path>
+                </svg>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-item">
+                <a href="/" class="menu-link">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"
+                            height="24">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </span>
+                    <span class="text">SeQaM Chat</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/docs" target="_blank" class="menu-link">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"
+                            height="24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </span>
+                    <span class="text">API Docs</span>
+                </a>
+            </li>
+            <li class="menu-item active"> <!-- Active state -->
+                <a href="/specifications" class="menu-link">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"
+                            height="24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </span>
+                    <span class="text">Specification</span>
+                </a>
+            </li>
+            <li class="menu-item disabled">
+                <a href="#" class="menu-link">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"
+                            height="24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </span>
+                    <span class="text">FAQ</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="glass-container docs-container">
+        <header class="glass-header">
+            <h1>SEQAM SPECS <span class="version">{{VERSION}}</span></h1>
+            <!-- Status indicator optional on docs page, but keeping for consistency -->
+            <div class="header-status"></div>
+        </header>
+
+        <main class="glass-content specs-content">
+            <div class="specs-card">
+                <h2>Overview</h2>
+                <p>The SeQaM Platform offers multiple methods for users to interact with its functionalities. These
+                    methods enable the execution of commands and the management of experiments.</p>
+
+                <h3>1. Console Interaction</h3>
+                <p>The primary method of interacting with SeQaM is through the console, accessible via the web
+                    interface. Users can connect to the platform by accessing the console on port <code>:8000</code>
+                    where the central components are deployed.</p>
+
+                <h3>2. Experiment Configuration</h3>
+                <p>An experiment is a set of commands triggered at a certain point in time. Experiments are defined
+                    within the <code>ExperimentConfig.json</code> file, which describes a series of commands as part of
+                    the experiment. Once configured, the experiment can be executed through the experiment dispatcher as
+                    a console command.</p>
+
+                <div class="code-block">
+                    <div class="code-header">bash</div>
+                    <pre><code>start_module module:experiment_dispatcher</code></pre>
+                </div>
+
+                <p>For more detailed information on configuring experiments, please read more on Configuration files <a
+                        href="#">here</a>.</p>
+
+                <h3>3. Events on Demand at Runtime</h3>
+                <p>Additionally, users can utilize the on-demand events feature for interacting with the platform. If
+                    you need to create SeQaM events based on some custom events your algorithm generates (eg. triggering
+                    a CPU load when an application has just migrated to a new server), you will need to send an
+                    on-demand POST request to the command translator module with the command you would like to execute.
+                </p>
+
+                <div class="code-block">
+                    <div class="code-header">bash</div>
+                    <pre><code>curl -X POST http://Central_IP_Address:8001/translate \
+     -H "Content-Type: text/plain" \
+     --data "cpu_load src_device_type:ue src_device_name:ue003 cores:0 load:90 time:60s"</code></pre>
+                </div>
+
+                <p>In this way, you can implement your logic to determine what command to execute in SeQaM and when.</p>
+
+                <hr>
+
+                <h2>Commands</h2>
+                <p>A command represents an action to perform in any of the SeQaM components (central, distributed,
+                    network). The commands can be triggered from the console or automatically invoked by the experiment
+                    dispatcher module.</p>
+
+                <h3>Structure and Syntax</h3>
+                <p>The general syntax of a command is:</p>
+                <div class="code-block">
+                    <div class="code-header">bash</div>
+                    <pre><code>action arg1-name:arg1-value arg2-name:arg2-value ... argN-name:argN-value</code></pre>
+                </div>
+                <p>where any or all <em>argN-value</em> can be optionally quoted with single or double quotes; these
+                    optional quotes become <strong>mandatory</strong> if a value contains a whitespace.</p>
+
+                <h3>List of Commands</h3>
+
+                <!-- Command 1 -->
+                <div class="command-section">
+                    <h4>1. CPU load</h4>
+                    <p>Generates CPU load in a desired device like user equipment or server.</p>
+                    <p><strong>Action:</strong> <code>cpu_load</code></p>
+                    <div class="code-block">
+                        <pre><code>cpu_load time:duration load:load-value src_device_type:src_device_type src_device_name:src_device_name 
+cores:number-of-cores comment:"any optional human-readable comment" mode:stress-mode random_seed:random-seed 
+load_min:load-min load_max:load-max load_step:load-step time_step:time-step</code></pre>
+                    </div>
+
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Argument</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>time:</code></td>
+                                <td>Duration of the stress test. Must be suffixed with a time unit (<code>s</code> for
+                                    seconds, <code>m</code> for minutes, <code>h</code> for hours).</td>
+                            </tr>
+                            <tr>
+                                <td><code>load:</code></td>
+                                <td>Stress level percentage as integer. Range [0-100]</td>
+                            </tr>
+                            <tr>
+                                <td><code>src_device_type:</code></td>
+                                <td>Type of the device to be stressed. Options include: <code>ue</code>,
+                                    <code>server</code>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>src_device_name:</code></td>
+                                <td>Name of the device to be stressed. Defined in <code>ScenarioConfig.json</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>cores:</code></td>
+                                <td>Number of CPU cores to be used in the stress test. If the value is <code>0</code>,
+                                    all cores will be utilized.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h5>Optional Arguments</h5>
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Argument</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>comment:</code></td>
+                                <td>A description or comment about the experiment action.</td>
+                            </tr>
+                            <tr>
+                                <td><code>mode:</code></td>
+                                <td>Stress mode type. Options include: <code>stat</code> (static, default),
+                                    <code>rand</code> (random), <code>inc</code> (increasing), or <code>dec</code>
+                                    (decreasing).
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>random_seed:</code></td>
+                                <td>Integer used in <code>rand</code> mode to reproduce the same random load in
+                                    subsequent experiments.</td>
+                            </tr>
+                            <tr>
+                                <td><code>load_min:</code></td>
+                                <td>Integer representing the minimum load value (defaults to 0). Used in
+                                    <code>inc</code> and <code>rand</code> modes.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>load_max:</code></td>
+                                <td>Integer representing the maximum load value (defaults to 100). Used in
+                                    <code>dec</code> and <code>rand</code> modes.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>load_step:</code></td>
+                                <td>Integer (defaults to 1) representing the step value added in <code>inc</code> mode
+                                    or subtracted per iteration.</td>
+                            </tr>
+                            <tr>
+                                <td><code>time_step:</code></td>
+                                <td>Integer (defaults to 1) representing the duration of each iteration.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="alert alert-note">
+                        <strong>Note:</strong>
+                        <ul>
+                            <li>The <code>comment</code> argument can help attach descriptive text to the experiment
+                                action.</li>
+                            <li>Ensure that the <code>duration</code> argument is suffixed with the appropriate time
+                                unit (<code>s</code>, <code>m</code>, <code>h</code>).</li>
+                            <li>Make sure the total time of the command matches the time-step x amount of steps when
+                                using <code>dec</code> or <code>inc</code> modes</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Example</strong></p>
+                    <div class="code-block">
+                        <pre><code>cpu_load src_device_type:ue src_device_name:ue001 cores:5 load:20 time:60s</code></pre>
+                    </div>
+                </div>
+
+                <!-- Command 2 -->
+                <div class="command-section">
+                    <h4>2. Network load</h4>
+                    <p>Generates defined amount of traffic in a specific link in your network scenario.</p>
+                    <p><strong>Action:</strong> <code>network_load</code></p>
+                    <div class="code-block">
+                        <pre><code>network_load time:duration load:load-value src_device_type:src_device_type src_device_name:src_device_name 
+dst_device_type:dst_device_type dst_device_name:dst_device_name comment:"any optional human-readable comment" 
+mode:stress-mode random_seed:random-seed load_min:load-min load_max:load-max load_step:load-step time_step:time-step</code></pre>
+                    </div>
+
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Argument</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>time:</code></td>
+                                <td>Duration of the network load test.</td>
+                            </tr>
+                            <tr>
+                                <td><code>load:</code></td>
+                                <td>Stress level as integer. Range [0-100]</td>
+                            </tr>
+                            <tr>
+                                <td><code>src_device_type:</code></td>
+                                <td>Type of the sender source device. Options include: <code>router</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>src_device_name:</code></td>
+                                <td>Name of the sender source device.</td>
+                            </tr>
+                            <tr>
+                                <td><code>dst_device_type:</code></td>
+                                <td>Type of the receiver (destination) device. Options include: <code>ue</code>,
+                                    <code>server</code>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>dst_device_name:</code></td>
+                                <td>Name of the receiver (destination) device.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h5>Optional Arguments</h5>
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Argument</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>comment:</code></td>
+                                <td>A description or comment about the action.</td>
+                            </tr>
+                            <tr>
+                                <td><code>mode:</code></td>
+                                <td>String to specify the stress mode.</td>
+                            </tr>
+                            <!-- ... other optional args truncated for brevity in artifact but should be full in file ... -->
+                            <!-- I will include them all in the File write -->
+                            <tr>
+                                <td><code>random_seed:</code></td>
+                                <td>Integer used in <code>rand</code> mode.</td>
+                            </tr>
+                            <tr>
+                                <td><code>load_min:</code></td>
+                                <td>Integer representing the minimum load value.</td>
+                            </tr>
+                            <tr>
+                                <td><code>load_max:</code></td>
+                                <td>Integer representing the maximum load value.</td>
+                            </tr>
+                            <tr>
+                                <td><code>load_step:</code></td>
+                                <td>Integer representing the step value.</td>
+                            </tr>
+                            <tr>
+                                <td><code>time_step:</code></td>
+                                <td>Integer representing the duration of each iteration.</td>
+                            </tr>
+                            <tr>
+                                <td><code>interface:</code></td>
+                                <td>Name of the interface in the source device.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p><strong>Example</strong></p>
+                    <div class="code-block">
+                        <pre><code>network_load src_device_type:ue002 src_device_name:ue dst_device_type:server dst_device_name:srv102 load:50 time:5s</code></pre>
+                    </div>
+                </div>
+
+                <!-- Command 3 -->
+                <div class="command-section">
+                    <h4>3. Memory load</h4>
+                    <p><strong>Action:</strong> <code>memory_load</code></p>
+                    <div class="code-block">
+                        <pre><code>memory_load time:duration load:load-value src_device_type:src_device_type src_device_name:src_device_name 
+workers:number-of-workers comment:"any optional human-readable comment" mode:stress-mode random_seed:random-seed 
+load_min:load-min load_max:load-max load_step:load-step time_step:time-step</code></pre>
+                    </div>
+
+                    <!-- Table for Memory load -->
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Argument</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>time:</code></td>
+                                <td>Duration of the stress test.</td>
+                            </tr>
+                            <tr>
+                                <td><code>load:</code></td>
+                                <td>Memory load to apply in MegaBytes.</td>
+                            </tr>
+                            <tr>
+                                <td><code>src_device_type:</code></td>
+                                <td>Type of the device to be stressed.</td>
+                            </tr>
+                            <tr>
+                                <td><code>src_device_name:</code></td>
+                                <td>Name of the device to be stressed.</td>
+                            </tr>
+                            <tr>
+                                <td><code>workers:</code></td>
+                                <td>Number of worker processes to be used.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="alert alert-warning">
+                        <strong>Warning:</strong>
+                        <ul>
+                            <li>Memory load will also generate CPU load.</li>
+                            <li>load argument in Memory load is in MB and not percentage.</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Example</strong></p>
+                    <div class="code-block">
+                        <pre><code>memory_load src_device_type:ue src_device_name:ue001 workers:5 load:800 time:10s</code></pre>
+                    </div>
+                </div>
+
+                <!-- Command 4 -->
+                <div class="command-section">
+                    <h4>4. Network bandwidth</h4>
+                    <p>Triggers a bandwidth change in one of the interfaces of a router.</p>
+                    <p><strong>Action:</strong> <code>network_bandwidth</code></p>
+                    <div class="code-block">
+                        <pre><code>network_bandwidth time:duration bandwidth:bandwidth-value src_device_type:src_device_type src_device_name:src_device_name dst_device_type:dst_device_type dst_device_name:dst_device_name comment:"any optional human-readable comment"</code></pre>
+                    </div>
+
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Argument</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>time:</code></td>
+                                <td>Duration of the network load test.</td>
+                            </tr>
+                            <tr>
+                                <td><code>bandwidth:</code></td>
+                                <td>Bandwidth to change as integer. Range [0-100]</td>
+                            </tr>
+                            <tr>
+                                <td><code>src_device_type:</code></td>
+                                <td>Type of the sender (source) device.</td>
+                            </tr>
+                            <tr>
+                                <td><code>src_device_name:</code></td>
+                                <td>Name of the sender (source) device.</td>
+                            </tr>
+                            <tr>
+                                <td><code>interface:</code></td>
+                                <td>Name of the interface in the source device.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p><strong>Example</strong></p>
+                    <div class="code-block">
+                        <pre><code>network_bandwidth src_device_type:router src_device_name:router1 interface:eth2 bandwidth:20 time:30s</code></pre>
+                    </div>
+                </div>
+
+                <!-- Command 5 Start -->
+                <div class="command-section">
+                    <h4>5. Start module</h4>
+                    <p>This command starts a module: <code>experiment_dispatcher</code> runs the experiment from <code>ExperimentConfig.json</code> (optional <code>source:file|cache</code>).</p>
+                    <p><strong>Action:</strong> <code>start_module</code></p>
+                    <div class="code-block">
+                        <pre><code>start_module module:module_name</code></pre>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <strong>Warning:</strong>
+                        <p>Only the <code>experiment_dispatcher</code> module is supported for now.</p>
+                    </div>
+
+                    <p><strong>Example</strong></p>
+                    <div class="code-block">
+                        <pre><code>start_module module:experiment_dispatcher</code></pre>
+                    </div>
+                </div>
+
+                <!-- Command 5 Stop (Correction: Numbering from user request reused 5, I will follow sequence or user? User has 5, 5, 5. I will make them 5, 6, 7 for correctness or stick to user? I'll correct to 6, 7) -->
+                <div class="command-section">
+                    <h4>6. Stop module</h4>
+                    <p>This command stops a module: <code>experiment_dispatcher</code> stops the running experiment on all agents.</p>
+                    <p><strong>Action:</strong> <code>stop_module</code></p>
+                    <div class="code-block">
+                        <pre><code>stop_module module:module_name</code></pre>
+                    </div>
+
+                    <p><strong>Example</strong></p>
+                    <div class="code-block">
+                        <pre><code>stop_module module:experiment_dispatcher</code></pre>
+                    </div>
+                </div>
+
+                <!-- Command 7 SSH -->
+                <div class="command-section">
+                    <h4>7. SSH action</h4>
+                    <p>The action executes the given custom_command on the device specified by using an ssh daemon.</p>
+                    <p><strong>Action:</strong> <code>ssh</code></p>
+                    <div class="code-block">
+                        <pre><code>ssh src_device_type:src_device_type src_device_name:src_device_name custom_command</code></pre>
+                    </div>
+
+                    <div class="alert alert-note">
+                        <strong>Note:</strong>
+                        <ul>
+                            <li>The host, port and username are resolved from <code>ScenarioConfig.json</code>.</li>
+                            <li>The ssh private key should be saved among the Module Configuration Files.</li>
+                        </ul>
+                    </div>
+
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Argument</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>src_device_type:</code></td>
+                                <td>Type of the sender (source) device.</td>
+                            </tr>
+                            <tr>
+                                <td><code>src_device_name:</code></td>
+                                <td>Name of the sender (source) device.</td>
+                            </tr>
+                            <tr>
+                                <td><code>custom_command</code></td>
+                                <td>Command to run.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p><strong>Example</strong></p>
+                    <div class="code-block">
+                        <pre><code>ssh src_device_type:ue src_device_name:ue001 "echo Hello World"</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>

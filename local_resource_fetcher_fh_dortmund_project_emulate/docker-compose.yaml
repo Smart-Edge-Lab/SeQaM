@@ -1,0 +1,13 @@
+services:
+  local_resource_fetcher_fh_dortmund_project_emulate:
+    build:
+      context: ..
+      dockerfile: local_resource_fetcher_fh_dortmund_project_emulate/Dockerfile
+      args:
+        - VERSION=${VERSION}
+    environment:
+      - API_HOST=10.20.174.72
+      - API_PORT=8000
+      - SEQAM_COMPONENT_NAME=modem_dt
+      - SEQAM_DEVICE_NAME=x
+      - VERSION=${VERSION}

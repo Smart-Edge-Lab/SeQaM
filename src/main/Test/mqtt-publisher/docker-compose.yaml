@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  mqtt-publisher:
+    build: .
+    environment:
+      - MQTT_BROKER=203.0.113.10
+      - MQTT_TOPIC=test/new
+      - PUBLISH_INTERVAL=1.0
+    restart: unless-stopped

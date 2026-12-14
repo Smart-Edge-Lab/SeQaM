@@ -1,9 +1,10 @@
-from typing import List
+from typing import List, Any, Sequence
 
 import pandas
 
 from edpapi_fh_dortmund_project_emulate.common.DbService import DbService
-from edpapi_fh_dortmund_project_emulate.span.Span import Span, SpanStatistics
+from edpapi_fh_dortmund_project_emulate.common.signoz_table_names import distributed_signoz_index
+from seqam_data_fh_dortmund_project_emulate.span import SpanStatistics, Span
 from edpapi_fh_dortmund_project_emulate.span.SpanService import SpanService
 from edpapi_fh_dortmund_project_emulate.common.utils import abort
 
@@ -25,10 +26,30 @@ def get_end_time_clause(start_time: int | None, duration: int | None) -> str:
 
 SPAN_FIELDS = '''
     toUnixTimestamp64Milli(timestamp), durationNano,
-    traceID, spanID, name, numberTagMap
+    traceID, spanID, name, attributes_number,
+    attributes_string, attributes_bool
     '''
 
+
+def rows_to_span(nanos: bool, s: Sequence[Any]) -> Span:
+    tags = {**s[5], **s[6], **s[7]}
+    return Span(
+        trace_id=s[2],
+        span_id=s[3],
+        name=s[4],
+        tags=tags,
+        timestamp=s[0],
+        duration=s[1] if nanos else nanos_to_millis(s[1]),
+    )
+
+
 class SpanServiceSignoz(SpanService):
+    def __init__(self, db_service: DbService):
+        self.db_service = db_service
+
+    def save_span(self, span: Span) -> None:
+        pass
+
     def enrich_span_statistics(
         self,
         ss: SpanStatistics,
@@ -63,8 +84,7 @@ class SpanServiceSignoz(SpanService):
         extra_statistics: bool = False,
         raw_data: bool = False,
         nanos: bool = False,
-    ) -> list[
-        SpanStatistics]:
+    ) -> list[SpanStatistics]:
         sql = f'''
         SELECT
             name,
@@ -72,13 +92,13 @@ class SpanServiceSignoz(SpanService):
             AVG(durationNano), 
             MAX(durationNano), 
             COUNT(1),
-        FROM signoz_traces.distributed_signoz_index_v2
+        FROM {distributed_signoz_index}
         WHERE serviceName='{app_name}'
             {get_start_time_clause(start_time)}
             {get_end_time_clause(start_time, duration)}
         GROUP BY name
         '''
-        r = DbService.query(sql)
+        r = self.db_service.query(sql)
         if r and isinstance(r.result_rows, list):
             span_statistics = [
                 SpanStatistics(
@@ -120,7 +140,7 @@ class SpanServiceSignoz(SpanService):
         sql = f'''
             SELECT
                 {SPAN_FIELDS} 
-            FROM signoz_traces.distributed_signoz_index_v2
+            FROM {distributed_signoz_index}
             WHERE serviceName='{app_name}'  
             AND name='{span_name}'
             {start_time_clause} 
@@ -130,19 +150,33 @@ class SpanServiceSignoz(SpanService):
         '''
         return self._get_spans(sql, nanos=nanos)
 
-    @staticmethod
-    def _get_spans(sql: str, nanos: bool = False) -> list[Span]:
-        r = DbService.query(sql)
+    def get_span_names(
+        self,
+        app_name: str,
+        limit: int | None = None,
+        start_time: int | None = None,
+        duration: int | None = None,
+    ) -> list[str]:
+        start_time_clause = get_start_time_clause(start_time)
+        end_time_clause = get_end_time_clause(start_time, duration)
+        limit_clause = f'limit {limit or 1000}' if not start_time else ''
+        sql = f'''
+            SELECT
+                DISTINCT name 
+            FROM {distributed_signoz_index}
+            WHERE serviceName='{app_name}'
+            {start_time_clause} 
+            {end_time_clause}
+            order by timestamp desc
+            {limit_clause}
+        '''
+        return self.db_service.get_str_list(sql)
+
+    def _get_spans(self, sql: str, nanos: bool = False) -> list[Span]:
+        r = self.db_service.query(sql)
         if r and isinstance(r.result_rows, list):
             return [
-                Span(
-                    trace_id=s[2],
-                    span_id=s[3],
-                    name=s[4],
-                    tags=s[5],
-                    timestamp=s[0],
-                    duration=s[1] if nanos else nanos_to_millis(s[1]),
-                ) for s in
+                rows_to_span(nanos, s) for s in
                 r.result_rows
             ]
         abort(500, str(r))
@@ -157,7 +191,7 @@ class SpanServiceSignoz(SpanService):
         sql = f"""
         SELECT
             {SPAN_FIELDS}
-        FROM signoz_traces.distributed_signoz_index_v2
+        FROM {distributed_signoz_index}
         WHERE (parentSpanID = '{span_id}') AND (traceID = '{trace_id}')
         order by timestamp
         """

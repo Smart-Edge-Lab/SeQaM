@@ -25,7 +25,7 @@ def upload_image(url, image_path):
 
 def send_message(message):
     msg2=str(message)
-    url = 'http://172.22.174.198:8080'
+    url = 'http://10.20.174.198:8080'
     data = {'message': message}
     response = requests.post(url, data=msg2.encode('utf-8'))
     if response.status_code == 200:

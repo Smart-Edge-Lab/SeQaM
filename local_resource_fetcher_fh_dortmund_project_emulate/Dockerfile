@@ -1,0 +1,16 @@
+FROM python:3.12-slim-bookworm
+
+WORKDIR /app
+
+COPY local_resource_fetcher_fh_dortmund_project_emulate/requirements.txt .
+
+RUN pip install --no-cache-dir --upgrade -r requirements.txt
+
+COPY common/src/seqam_component_vocabulary_fh_dortmund_project_emulate seqam_component_vocabulary_fh_dortmund_project_emulate
+COPY common/src/seqam_data_fh_dortmund_project_emulate seqam_data_fh_dortmund_project_emulate
+COPY common/src/ModuleManagement ModuleManagement
+COPY local_resource_fetcher_fh_dortmund_project_emulate/src/local_resource_fetcher_fh_dortmund_project_emulate local_resource_fetcher_fh_dortmund_project_emulate
+
+ARG VERSION
+ENV VERSION=$VERSION
+ENTRYPOINT ["python3", "local_resource_fetcher_fh_dortmund_project_emulate/app.py"]

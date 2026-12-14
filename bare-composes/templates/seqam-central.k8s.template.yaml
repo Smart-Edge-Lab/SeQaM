@@ -1,0 +1,490 @@
+# K8s template for seqam-central
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+spec:
+  selector:
+    app: rabbitmq
+  ports:
+    - name: amqp
+      protocol: TCP
+      port: 5672
+      targetPort: 5672
+    - name: management
+      protocol: TCP
+      port: 15672
+      targetPort: 15672
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbitmq
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rabbitmq
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+    spec:
+      containers:
+      - name: rabbitmq
+        image: rabbitmq:3-management
+        ports:
+        - containerPort: 5672
+          name: amqp
+        - containerPort: 15672
+          name: management
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+spec:
+  selector:
+    app: redis
+  ports:
+    - protocol: TCP
+      port: 6379
+      targetPort: 6379
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+      - name: redis
+        image: redis:7
+        ports:
+        - containerPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka
+spec:
+  selector:
+    app: kafka
+  ports:
+    - name: broker
+      protocol: TCP
+      port: 9092
+      targetPort: 9092
+    - name: controller
+      protocol: TCP
+      port: 9093
+      targetPort: 9093
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka
+  template:
+    metadata:
+      labels:
+        app: kafka
+    spec:
+      containers:
+      - name: kafka
+        image: soldevelo/kafka:3.7
+        env:
+        - name: KAFKA_CFG_NODE_ID
+          value: "0"
+        - name: KAFKA_CFG_PROCESS_ROLES
+          value: "controller,broker"
+        - name: KAFKA_CFG_LISTENERS
+          value: "PLAINTEXT://:9092,CONTROLLER://:9093"
+        - name: KAFKA_CFG_ADVERTISED_LISTENERS
+          value: "PLAINTEXT://kafka:9092"
+        - name: KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP
+          value: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT"
+        - name: KAFKA_CFG_CONTROLLER_QUORUM_VOTERS
+          value: "0@localhost:9093"
+        - name: KAFKA_CFG_CONTROLLER_LISTENER_NAMES
+          value: "CONTROLLER"
+        - name: ALLOW_PLAINTEXT_LISTENER
+          value: "yes"
+        ports:
+        - containerPort: 9092
+        - containerPort: 9093
+      imagePullSecrets:
+        - name: regcred
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: edpapi
+spec:
+  type: LoadBalancer
+#  type: NodePort
+  selector:
+    app: edpapi
+  ports:
+    - protocol: TCP
+      port: ${API_PORT}
+      targetPort: ${API_PORT}
+#      nodePort: 30833
+  externalIPs:
+    - ${API_HOST}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edpapi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: edpapi
+  template:
+    metadata:
+      labels:
+        app: edpapi
+    spec:
+      containers:
+      - name: edpapi
+        image: ${EDPAPI_IMAGE_NAME}
+        ports:
+        - containerPort: ${API_PORT}
+        env:
+        - name: OTLP_URL
+          value: "${OTLP_URL}"
+        - name: REDIS_HOST
+          value: "redis"
+        - name: REDIS_PORT
+          value: "6379"
+        - name: SPAN_SERVICE_TYPE
+          value: "${SPAN_SERVICE_TYPE}"
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: "kafka:9092"
+        - name: RABBITMQ_URL
+          value: "amqp://guest:guest@rabbitmq/"
+        - name: RABBITMQ_CHAT_EXCHANGE
+          value: "chat"
+        - name: GUDE_EXPERT_POWER_CONTROL_URL
+          value: "${GUDE_EXPERT_POWER_CONTROL_URL}"
+        - name: DATABASE_ENDPOINT
+          value: "${DATABASE_ENDPOINT}"
+        - name: DATABASE_USERNAME
+          value: "${DATABASE_USERNAME}"
+        - name: DATABASE_PASSWORD
+          value: "${DATABASE_PASSWORD}"
+        - name: API_HOST
+          value: "${API_HOST}"
+        - name: API_PORT
+          value: "${API_PORT}"
+        - name: MECS_WARE_5G_URL
+          value: "${MECS_WARE_5G_URL}"
+        - name: MECS_WARE_5G_LOGIN
+          value: "${MECS_WARE_5G_LOGIN}"
+        - name: MECS_WARE_5G_PASSWORD
+          value: "${MECS_WARE_5G_PASSWORD}"
+        - name: WIFI_SERVICE_URL
+          value: "${WIFI_SERVICE_URL}"
+        - name: FIVE_G_MODEM_RPC_USER
+          value: "${FIVE_G_MODEM_RPC_USER}"
+        - name: FIVE_G_MODEM_RPC_PASS
+          value: "${FIVE_G_MODEM_RPC_PASS}"
+        - name: FIVE_G_MODEM_RPC_TOKEN
+          value: "${FIVE_G_MODEM_RPC_TOKEN}"
+        - name: TELTONIKA_5G_MODEM_API
+          value: "${TELTONIKA_5G_MODEM_API}"
+        - name: TELTONIKA_5G_MODEM_USER
+          value: "${TELTONIKA_5G_MODEM_USER}"
+        - name: TELTONIKA_5G_MODEM_PASS
+          value: "${TELTONIKA_5G_MODEM_PASS}"
+        - name: SEQAM_GPU_STRESSOR_SERVICE
+          value: "${SEQAM_GPU_STRESSOR_SERVICE}"
+        - name: SEQAM_SAP_MODULE_URL
+          value: "${SEQAM_SAP_MODULE_URL}"
+        volumeMounts:
+        - name: edpapi-config
+          mountPath: /app/Configuration
+        - name: edpapi-config
+          mountPath: /app/edpapi_fh_dortmund_project_emulate/static/ecdsa.pub
+          subPath: ecdsa.pub
+      imagePullSecrets:
+        - name: regcred
+      volumes:
+      - name: edpapi-config
+        configMap:
+          name: edpapi-configmap
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: small-benchmarking-client
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: small-benchmarking-client
+  template:
+    metadata:
+      labels:
+        app: small-benchmarking-client
+    spec:
+      containers:
+      - name: small-benchmarking-client
+        image: ${PRIVATE_DOCKER_REGISTRY}/small_benchmarking_client_fh_dortmund_project_emulate:${VERSION}
+        env:
+        - name: API_HOST
+          value: "edpapi"
+        - name: API_PORT
+          value: "${API_PORT}"
+        - name: SEQAM_COMPONENT_NAME
+          value: "internal"
+      imagePullSecrets:
+        - name: regcred
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+spec:
+  type: NodePort
+  selector:
+    app: grafana
+  ports:
+    - protocol: TCP
+      port: 8300
+      targetPort: 3000
+      nodePort: 30084
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      securityContext:
+        fsGroup: 472
+      containers:
+      - name: grafana
+        image: grafana/grafana
+        ports:
+        - containerPort: 3000
+        env:
+        - name: GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS
+          value: "vertamedia-clickhouse-datasource"
+        volumeMounts:
+        - name: grafana-storage
+          mountPath: /var/lib/grafana
+        - name: grafana-config
+          mountPath: /etc/grafana/grafana.ini
+          subPath: grafana.ini
+      volumes:
+      - name: grafana-storage
+        persistentVolumeClaim:
+          claimName: grafana-storage-pvc
+      - name: grafana-config
+        configMap:
+          name: grafana-configmap
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mosquitto-config
+data:
+  mosquitto.conf: |
+    listener 1883
+    allow_anonymous true
+    persistence true
+    persistence_location /mosquitto/data/
+    log_dest stdout
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mosquitto
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mosquitto
+  template:
+    metadata:
+      labels:
+        app: mosquitto
+    spec:
+      containers:
+      - name: mosquitto
+        image: eclipse-mosquitto:2.0
+        ports:
+        - containerPort: 1883
+          name: mqtt
+        volumeMounts:
+        - name: mosquitto-config
+          mountPath: /mosquitto/config/mosquitto.conf
+          subPath: mosquitto.conf
+        - name: mosquitto-data
+          mountPath: /mosquitto/data
+      volumes:
+      - name: mosquitto-config
+        configMap:
+          name: mosquitto-config
+      - name: mosquitto-data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mosquitto
+spec:
+  type: LoadBalancer
+  selector:
+    app: mosquitto
+  ports:
+    - protocol: TCP
+      port: 1883
+      targetPort: 1883
+  externalIPs:
+    - ${API_HOST}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prometheus
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: prometheus
+rules:
+- apiGroups: [""]
+  resources:
+  - nodes
+  - nodes/metrics
+  - services
+  - endpoints
+  - pods
+  verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources:
+  - configmaps
+  verbs: ["get"]
+- nonResourceURLs: ["/metrics"]
+  verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: prometheus
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: prometheus
+subjects:
+- kind: ServiceAccount
+  name: prometheus
+  namespace: seqam
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+    scrape_configs:
+      - job_name: 'node-exporter'
+        kubernetes_sd_configs:
+          - role: pod
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            action: keep
+            regex: node-exporter
+          - source_labels: [__meta_kubernetes_pod_container_port_number]
+            action: keep
+            regex: 9100
+          - source_labels: [__meta_kubernetes_pod_node_name]
+            target_label: instance
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      serviceAccountName: prometheus
+      containers:
+      - name: prometheus
+        image: prom/prometheus:v2.52.0
+        args:
+          - "--config.file=/etc/prometheus/prometheus.yml"
+          - "--storage.tsdb.path=/prometheus"
+          - "--web.enable-remote-write-receiver"
+        ports:
+        - containerPort: 9090
+        volumeMounts:
+        - name: prometheus-config
+          mountPath: /etc/prometheus
+        - name: prometheus-storage
+          mountPath: /prometheus
+      volumes:
+      - name: prometheus-config
+        configMap:
+          name: prometheus-config
+      - name: prometheus-storage
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+spec:
+  type: LoadBalancer
+  selector:
+    app: prometheus
+  ports:
+    - protocol: TCP
+      port: 9090
+      targetPort: 9090
+  externalIPs:
+    - ${API_HOST}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: grafana-storage-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

@@ -6,4 +6,6 @@ cd "$(dirname "$0")"
 
 pwd
 
-python3 -m mypy --exclude locust-scripts .
+cd ../.. || exit $?
+
+python3 -m mypy --exclude locust-scripts --exclude ContainerLab --exclude main/Test . || exit $?

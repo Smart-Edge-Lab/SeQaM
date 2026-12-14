@@ -1,6 +1,6 @@
 from itertools import chain
 
-from edpapi_fh_dortmund_project_emulate.experiment.experiment import ExperimentStatistics
+from seqam_data_fh_dortmund_project_emulate.experiment import ExperimentStatistics
 
 
 def merge_experiment_steps(experimental_steps: list[ExperimentStatistics]) -> list[ExperimentStatistics]:

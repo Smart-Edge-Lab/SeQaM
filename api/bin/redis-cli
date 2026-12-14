@@ -1,0 +1,3 @@
+#!/bin/bash
+
+docker exec -it seqam-central-redis-1 redis-cli "$@"

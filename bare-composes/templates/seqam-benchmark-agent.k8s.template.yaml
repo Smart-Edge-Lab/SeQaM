@@ -1,0 +1,55 @@
+---
+# benchmark-daemonset.yaml
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: benchmark-agent
+  labels:
+    app: benchmark-agent
+spec:
+  selector:
+    matchLabels:
+      app: benchmark-agent
+  template:
+    metadata:
+      labels:
+        app: benchmark-agent
+    spec:
+      # These settings are equivalent to 'network_mode: host' and 'pid: host'
+      hostNetwork: true
+      hostPID: true
+      # This DNS policy is recommended when using hostNetwork
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+      - name: benchmark-container
+        # Replace this with your actual Docker image
+        image: ${PRIVATE_DOCKER_REGISTRY}/small_benchmarking_pod_fh_dortmund_project_emulate:${VERSION}
+        ports:
+          # The port your application listens on inside the container
+        - containerPort: 8081
+          # This is the key: it maps the container port to the same port on the node's own IP address.
+          # Make sure this port is not already in use on your nodes.
+          hostPort: 8081
+        env:
+          # The Downward API is useful for the pod to know where it is.
+          # Your benchmark app can read these environment variables.
+        - name: SEQAM_DEVICE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        - name: SEQAM_DEVICE_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: SEQAM_DEVICE_TYPE
+          value: "server"
+        - name: API_HOST
+          value: "${API_HOST}"
+        - name: API_PORT
+          value: "${API_PORT}"
+        - name: SEQAM_PROXY_URL
+          value: "http://${CLUSTER_HOST}:${CLUSTER_PROXY_PORT}"
+        - name: SEQAM_K8S_CLUSTER_ID
+          value: "${SEQAM_K8S_CLUSTER_ID}"
+      imagePullSecrets:
+        - name: regcred

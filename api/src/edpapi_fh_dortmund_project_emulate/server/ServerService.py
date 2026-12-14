@@ -1,9 +1,9 @@
 import abc
 
 
-class ServerService:
+class DeviceService:
     @abc.abstractmethod
-    def get_servers(self, app: str | None = None) -> list[str]:
+    def get_devices(self, app: str | None = None) -> list[str]:
         """
         Gets the list of servers (hostnames) where a particular app is deployed.
         If no app parameter is given, then return the list of all

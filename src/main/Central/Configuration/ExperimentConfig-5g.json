@@ -1,0 +1,57 @@
+{
+  "experiment_name": "string",
+  "start_timestamp": 0,
+  "end_timestamp": 0,
+  "eventList": [
+    {
+      "command": "stop_watch src_device_type:server src_device_name:Mohan_server1",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:Mohan_server2",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:Mohan_server3",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:Mohan_server4",
+      "executionTime": 0
+    },
+    {
+      "command": "watch_device src_device_type:ue src_device_name:Mohan_client metrics:gps_coordinates interval:1000",
+      "executionTime": 0
+    },
+    {
+      "command": "watch_device src_device_type:5g_ue src_device_name:telekom vendor:GL interval:1000 token:xWeamB3Sh5BnGjRpWt3p4fj3r71EGIAF",
+      "executionTime": 0
+    },
+    {
+      "command": "watch_device src_device_type:5g_ue src_device_name:vodafone vendor:GL interval:1000 token:WwVM2mUQOqAuveNIVzKZI2QOQCuN06c9",
+      "executionTime": 0
+    },
+    {
+      "command": "nop time:10s",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:ue src_device_name:Mohan_client",
+      "executionTime": 10000
+    },
+    {
+      "command": "stop_watch src_device_type:5g_ue src_device_name:telekom",
+      "executionTime": 10000
+    },
+    {
+      "command": "stop_watch src_device_type:5g_ue src_device_name:vodafone",
+      "executionTime": 10000
+    },
+    {
+      "command": "exit",
+      "executionTime": 10000
+    }
+  ],
+  "experiment_context": null,
+  "execute_immediately": true
+}

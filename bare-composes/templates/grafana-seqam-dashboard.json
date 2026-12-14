@@ -1,0 +1,591 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 8,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "default": true,
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "ae1iuqcd4ui9sa"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 2,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "add_metadata": true,
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "ae1iuqcd4ui9sa"
+          },
+          "editorMode": "builder",
+          "extrapolate": true,
+          "format": "time_series",
+          "formattedQuery": "SELECT $timeSeries as t, count() FROM $table WHERE $timeFilter GROUP BY t ORDER BY t",
+          "interval": "",
+          "intervalFactor": 1,
+          "query": "SELECT\r\n    toDateTime(time, 'Europe/Berlin') AS timestamp,\r\n    maxIf(load, core = 0) AS core_0,\r\n    maxIf(load, core = 1) AS core_1,\r\n    maxIf(load, core = 2) AS core_2,\r\n    maxIf(load, core = 3) AS core_3,\r\n    maxIf(load, core = 4) AS core_4,\r\n    maxIf(load, core = 5) AS core_5,\r\n    maxIf(load, core = 6) AS core_6,\r\n    maxIf(load, core = 7) AS core_7,\r\n    maxIf(load, core = 8) AS core_8,\r\n    maxIf(load, core = 9) AS core_9,\r\n    maxIf(load, core = 10) AS core_10,\r\n    maxIf(load, core = 11) AS core_11,\r\n    maxIf(load, core = 12) AS core_12,\r\n    maxIf(load, core = 13) AS core_13,\r\n    maxIf(load, core = 14) AS core_14,\r\n    maxIf(load, core = 15) AS core_15,\r\n    maxIf(load, core = 16) AS core_16,\r\n    maxIf(load, core = 17) AS core_17,\r\n    maxIf(load, core = 18) AS core_18,\r\n    maxIf(load, core = 19) AS core_19,\r\n    maxIf(load, core = 20) AS core_20,\r\n    maxIf(load, core = 21) AS core_21,    \r\n    maxIf(load, core = 22) AS core_22,\r\n    maxIf(load, core = 23) AS core_23 \r\nFROM seqam_fh_dortmund_project_emulate.cpu_load\r\nWHERE timestamp >= now() - interval 60 second\r\nAND host = '${Server_Host}'\r\nGROUP BY timestamp\r\nORDER BY timestamp DESC",
+          "rawQuery": "/* grafana dashboard=ClickHouse Bar Chart Dashboard, user=1 */\nSELECT\r\n    toDateTime(time, 'Europe/Berlin') AS timestamp,\r\n    maxIf(load, core = 0) AS core_0,\r\n    maxIf(load, core = 1) AS core_1,\r\n    maxIf(load, core = 2) AS core_2,\r\n    maxIf(load, core = 3) AS core_3,\r\n    maxIf(load, core = 4) AS core_4,\r\n    maxIf(load, core = 5) AS core_5,\r\n    maxIf(load, core = 6) AS core_6,\r\n    maxIf(load, core = 7) AS core_7,\r\n    maxIf(load, core = 8) AS core_8,\r\n    maxIf(load, core = 9) AS core_9,\r\n    maxIf(load, core = 10) AS core_10,\r\n    maxIf(load, core = 11) AS core_11,\r\n    maxIf(load, core = 12) AS core_12,\r\n    maxIf(load, core = 13) AS core_13,\r\n    maxIf(load, core = 14) AS core_14,\r\n    maxIf(load, core = 15) AS core_15,\r\n    maxIf(load, core = 16) AS core_16,\r\n    maxIf(load, core = 17) AS core_17,\r\n    maxIf(load, core = 18) AS core_18,\r\n    maxIf(load, core = 19) AS core_19,\r\n    maxIf(load, core = 20) AS core_20,\r\n    maxIf(load, core = 21) AS core_21,    \r\n    maxIf(load, core = 22) AS core_22,\r\n    maxIf(load, core = 23) AS core_23 \r\nFROM seqam_fh_dortmund_project_emulate.cpu_load\r\nWHERE timestamp >= now() - interval 60 second\r\nAND host = '${server_host}'\r\nGROUP BY timestamp\r\nORDER BY timestamp DESC",
+          "refId": "A",
+          "round": "0s",
+          "skip_comments": true
+        }
+      ],
+      "title": "Server: CPU load ",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "default": true,
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "ae1iuqcd4ui9sa"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 100,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "2-server_processing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-red",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "1-client_pre-processing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "light-yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4-client_postprocessing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "light-orange",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "client-receive-data"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "red",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "client-send-data"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "client_postprocessing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-orange",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server-main"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server-processing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "light-green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server-receive-data"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "server-send-data"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-red",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "2-client-send-data"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "1-client-preprocessing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "light-orange",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 7
+      },
+      "id": 1,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.87,
+        "fullHighlight": false,
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "normal",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "Time",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 100
+      },
+      "pluginVersion": "11.2.0",
+      "targets": [
+        {
+          "add_metadata": true,
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "your_datasource_uid"
+          },
+          "editorMode": "builder",
+          "extrapolate": true,
+          "format": "time_series",
+          "formattedQuery": "SELECT\n    toDateTime(\n        simpleJSONExtractUInt(model, 'startTimeUnixNano') / 1e9,\n        'CET'\n    ) AS startTime,\n    simpleJSONExtractString(model, 'name') AS name,\n    avg(\n        simpleJSONExtractUInt(model, 'durationNano') / 1e6\n    ) AS durationMilliseconds\nFROM\n    signoz_traces.signoz_spans\nWHERE\n    simpleJSONExtractString(model, 'serviceName') IN ('OTEL-TEST-TRACES-PROPAGATION')\n    AND simpleJSONExtractString(model, 'name') NOT IN ('end_to_end_latency')\n    AND timestamp >= now() - INTERVAL 30 SECOND\nGROUP BY\n    startTime, name\nORDER BY\n    startTime, name;",
+          "interval": "",
+          "intervalFactor": 1,
+          "query": "SELECT\n    toDateTime(\n        simpleJSONExtractUInt(model, 'startTimeUnixNano') / 1e9,\n        'CET'\n    ) AS startTime,\n    simpleJSONExtractString(model, 'name') AS name,\n    avg(\n        simpleJSONExtractUInt(model, 'durationNano') / 1e6\n    ) AS durationMilliseconds\nFROM\n    signoz_traces.signoz_spans\nWHERE\n    simpleJSONExtractString(model, 'serviceName') = 'demo-dnn-partitioning'\n    AND simpleJSONExtractString(model, 'name') != 'e2e-latency'\n    AND timestamp >= now() - INTERVAL 60 SECOND\nGROUP BY\n    startTime, name\nORDER BY\n    startTime, name",
+          "rawQuery": "/* grafana dashboard=backup2, user=1 */\nSELECT\n    toDateTime(\n        simpleJSONExtractUInt(model, 'startTimeUnixNano') / 1e9,\n        'CET'\n    ) AS startTime,\n    simpleJSONExtractString(model, 'name') AS name,\n    avg(\n        simpleJSONExtractUInt(model, 'durationNano') / 1e6\n    ) AS durationMilliseconds\nFROM\n    signoz_traces.signoz_spans\nWHERE\n    simpleJSONExtractString(model, 'serviceName') = 'demo-dnn-partitioning'\n    AND simpleJSONExtractString(model, 'name') != 'e2elatency'\n    AND timestamp >= now() - INTERVAL 60 SECOND\nGROUP BY\n    startTime, name\nORDER BY\n    startTime, name",
+          "refId": "A",
+          "round": "0s",
+          "skip_comments": true
+        }
+      ],
+      "title": "Spans",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "default": true,
+        "type": "vertamedia-clickhouse-datasource",
+        "uid": "ae1iuqcd4ui9sa"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 2,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 13
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "add_metadata": true,
+          "datasource": {
+            "type": "vertamedia-clickhouse-datasource",
+            "uid": "ae1iuqcd4ui9sa"
+          },
+          "editorMode": "builder",
+          "extrapolate": true,
+          "format": "time_series",
+          "formattedQuery": "SELECT $timeSeries as t, count() FROM $table WHERE $timeFilter GROUP BY t ORDER BY t",
+          "interval": "",
+          "intervalFactor": 1,
+          "query": "SELECT\r\n    toDateTime(time, 'Europe/Berlin') AS timestamp,\r\n    maxIf(load, core = 0) AS core_0,\r\n    maxIf(load, core = 1) AS core_1,\r\n    maxIf(load, core = 2) AS core_2,\r\n    maxIf(load, core = 3) AS core_3\r\nFROM seqam_fh_dortmund_project_emulate.cpu_load\r\nWHERE timestamp >= now() - interval 60 second\r\nAND host = '${Client_Host}'\r\nGROUP BY timestamp\r\nORDER BY timestamp DESC",
+          "rawQuery": "/* grafana dashboard=ClickHouse Bar Chart Dashboard, user=1 */\nSELECT\r\n    toDateTime(time, 'Europe/Berlin') AS timestamp,\r\n    maxIf(load, core = 0) AS core_0,\r\n    maxIf(load, core = 1) AS core_1,\r\n    maxIf(load, core = 2) AS core_2,\r\n    maxIf(load, core = 3) AS core_3\r\nFROM seqam_fh_dortmund_project_emulate.cpu_load\r\nWHERE timestamp >= now() - interval 60 second\r\nAND host = '${Client_ost}'\r\nGROUP BY timestamp\r\nORDER BY timestamp DESC",
+          "refId": "A",
+          "round": "0s",
+          "skip_comments": true
+        }
+      ],
+      "title": "Client: CPU load ",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "10.20.174.140",
+          "value": "10.20.174.140"
+        },
+        "datasource": {
+          "type": "vertamedia-clickhouse-datasource",
+          "uid": "ae1iuqcd4ui9sa"
+        },
+        "definition": "SELECT DISTINCT host\nFROM seqam_fh_dortmund_project_emulate.cpu_load\nWHERE toDateTime(time, 'Europe/Berlin') >= now() - interval 60 second",
+        "description": "Server Host IP address",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Server Host",
+        "multi": false,
+        "name": "Server_Host",
+        "options": [],
+        "query": "SELECT DISTINCT host\nFROM seqam_fh_dortmund_project_emulate.cpu_load\nWHERE toDateTime(time, 'Europe/Berlin') >= now() - interval 60 second",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "10.20.174.140",
+          "value": "10.20.174.140"
+        },
+        "datasource": {
+          "type": "vertamedia-clickhouse-datasource",
+          "uid": "ae1iuqcd4ui9sa"
+        },
+        "definition": "SELECT DISTINCT host\nFROM seqam_fh_dortmund_project_emulate.cpu_load\nWHERE toDateTime(time, 'Europe/Berlin') >= now() - interval 60 second",
+        "description": "Client Host IP address",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Client Host",
+        "multi": false,
+        "name": "Client_Host",
+        "options": [],
+        "query": "SELECT DISTINCT host\nFROM seqam_fh_dortmund_project_emulate.cpu_load\nWHERE toDateTime(time, 'Europe/Berlin') >= now() - interval 60 second",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "timezone": "",
+  "title": "backup2",
+  "uid": "de2bpfhc0thxce",
+  "version": 3,
+  "weekStart": ""
+}

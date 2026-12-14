@@ -1,0 +1,785 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "efew84zj1qj28f"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "builderOptions": {
+            "aggregates": [],
+            "columns": [
+              {
+                "alias": "timestamp",
+                "custom": false,
+                "name": "timestamp",
+                "type": "DateTime64(3, 'UTC')"
+              },
+              {
+                "alias": "score",
+                "custom": false,
+                "name": "score",
+                "type": "Float64"
+              },
+              {
+                "alias": "worker_node",
+                "custom": false,
+                "name": "worker_node",
+                "type": "String"
+              }
+            ],
+            "database": "seqam_fh_dortmund_project_emulate",
+            "filters": [],
+            "groupBy": [],
+            "limit": 1000,
+            "meta": {},
+            "mode": "aggregate",
+            "orderBy": [],
+            "queryType": "table",
+            "table": "scores"
+          },
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "efew84zj1qj28f"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "aggregates": [],
+              "columns": [
+                {
+                  "alias": "timestamp",
+                  "custom": false,
+                  "name": "timestamp",
+                  "type": "DateTime64(3, 'UTC')"
+                },
+                {
+                  "alias": "score",
+                  "custom": false,
+                  "name": "score",
+                  "type": "Float64"
+                },
+                {
+                  "alias": "worker_node",
+                  "custom": false,
+                  "name": "worker_node",
+                  "type": "String"
+                }
+              ],
+              "database": "seqam_fh_dortmund_project_emulate",
+              "filters": [],
+              "groupBy": [],
+              "limit": 1000,
+              "meta": {},
+              "mode": "aggregate",
+              "orderBy": [],
+              "queryType": "table",
+              "table": "scores"
+            }
+          },
+          "pluginVersion": "4.14.0",
+          "queryType": "table",
+          "rawSql": "SELECT\r\n    CAST(toStartOfSecond(timestamp), 'DateTime') AS time,\r\n    name,\r\n    avg(duration_nano / 1e6) AS e2e_latency\r\nFROM\r\n    signoz_traces.distributed_signoz_index_v3\r\nWHERE\r\n    name = 'e2e-latency'\r\n    AND resources_string['service.name'] = 'demo-dnn-partitioning'\r\n    AND timestamp >= now() - INTERVAL 60 SECOND\r\nGROUP BY\r\n    time,\r\n    name\r\nORDER BY\r\n    time,\r\n    name;",
+          "refId": "A"
+        }
+      ],
+      "title": "E2E-Latency",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "efew84zj1qj28f"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-reds"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "node-pool0-0.server avg_cpu_load"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-green",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "WN1"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "node-pool0-1.server avg_cpu_load"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-blue",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "WN2"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "node-pool0-1.server avg_cpu_load"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 8
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "builderOptions": {
+            "aggregates": [],
+            "columns": [
+              {
+                "alias": "timestamp",
+                "custom": false,
+                "name": "timestamp",
+                "type": "DateTime64(3, 'UTC')"
+              },
+              {
+                "alias": "score",
+                "custom": false,
+                "name": "score",
+                "type": "Float64"
+              },
+              {
+                "alias": "worker_node",
+                "custom": false,
+                "name": "worker_node",
+                "type": "String"
+              }
+            ],
+            "database": "seqam_fh_dortmund_project_emulate",
+            "filters": [],
+            "groupBy": [],
+            "limit": 1000,
+            "meta": {},
+            "mode": "aggregate",
+            "orderBy": [],
+            "queryType": "table",
+            "table": "scores"
+          },
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "efew84zj1qj28f"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "aggregates": [],
+              "columns": [
+                {
+                  "alias": "timestamp",
+                  "custom": false,
+                  "name": "timestamp",
+                  "type": "DateTime64(3, 'UTC')"
+                },
+                {
+                  "alias": "score",
+                  "custom": false,
+                  "name": "score",
+                  "type": "Float64"
+                },
+                {
+                  "alias": "worker_node",
+                  "custom": false,
+                  "name": "worker_node",
+                  "type": "String"
+                }
+              ],
+              "database": "seqam_fh_dortmund_project_emulate",
+              "filters": [],
+              "groupBy": [],
+              "limit": 1000,
+              "meta": {},
+              "mode": "aggregate",
+              "orderBy": [],
+              "queryType": "table",
+              "table": "scores"
+            }
+          },
+          "pluginVersion": "4.14.0",
+          "queryType": "table",
+          "rawSql": "SELECT\r\n    toDateTime(time, 'Europe/Berlin') AS time,\r\n    avg(load) AS avg_cpu_load,\r\n    host\r\nFROM seqam_fh_dortmund_project_emulate.cpu_load\r\nWHERE host IN ('node-pool0-0.server', 'node-pool0-1.server')\r\nGROUP BY time, host\r\nORDER BY time desc ",
+          "refId": "A"
+        }
+      ],
+      "title": "WFW_CPU Load ",
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "host"
+            ],
+            "keepFields": false,
+            "naming": {
+              "asLabels": false
+            }
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "efew84zj1qj28f"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-reds"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "10.30.0.119.server avg_cpu_load"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#73BF69",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "WN1"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "10.30.0.210.server avg_cpu_load"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "blue",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "WN2"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "avg_cpu_load node-pool0-0.server"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "node-pool0-1.server avg_cpu_load"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "10.30.0.210.server avg_cpu_load"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "10.30.0.119.server avg_cpu_load"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.4.0",
+      "targets": [
+        {
+          "builderOptions": {
+            "aggregates": [],
+            "columns": [
+              {
+                "alias": "timestamp",
+                "custom": false,
+                "name": "timestamp",
+                "type": "DateTime64(3, 'UTC')"
+              },
+              {
+                "alias": "score",
+                "custom": false,
+                "name": "score",
+                "type": "Float64"
+              },
+              {
+                "alias": "worker_node",
+                "custom": false,
+                "name": "worker_node",
+                "type": "String"
+              }
+            ],
+            "database": "seqam_fh_dortmund_project_emulate",
+            "filters": [],
+            "groupBy": [],
+            "limit": 1000,
+            "meta": {},
+            "mode": "aggregate",
+            "orderBy": [],
+            "queryType": "table",
+            "table": "scores"
+          },
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "efew84zj1qj28f"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "meta": {
+            "builderOptions": {
+              "aggregates": [],
+              "columns": [
+                {
+                  "alias": "timestamp",
+                  "custom": false,
+                  "name": "timestamp",
+                  "type": "DateTime64(3, 'UTC')"
+                },
+                {
+                  "alias": "score",
+                  "custom": false,
+                  "name": "score",
+                  "type": "Float64"
+                },
+                {
+                  "alias": "worker_node",
+                  "custom": false,
+                  "name": "worker_node",
+                  "type": "String"
+                }
+              ],
+              "database": "seqam_fh_dortmund_project_emulate",
+              "filters": [],
+              "groupBy": [],
+              "limit": 1000,
+              "meta": {},
+              "mode": "aggregate",
+              "orderBy": [],
+              "queryType": "table",
+              "table": "scores"
+            }
+          },
+          "pluginVersion": "4.14.0",
+          "queryType": "table",
+          "rawSql": "SELECT\r\n    toDateTime(time, 'Europe/Berlin') AS time,\r\n    avg(load) AS avg_cpu_load,\r\n    host\r\nFROM seqam_fh_dortmund_project_emulate.cpu_load\r\nWHERE host IN ('10.30.0.119.server', '10.30.0.210.server')\r\nGROUP BY time, host\r\nORDER BY time desc ",
+          "refId": "A"
+        }
+      ],
+      "title": "T-SYS_CPU Load ",
+      "transformations": [
+        {
+          "id": "partitionByValues",
+          "options": {
+            "fields": [
+              "host"
+            ],
+            "keepFields": false,
+            "naming": {
+              "asLabels": false
+            }
+          }
+        }
+      ],
+      "type": "timeseries"
+    }
+  ],
+  "preload": false,
+  "refresh": "1s",
+  "schemaVersion": 42,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "text": [
+            "10.30.0.119.server"
+          ],
+          "value": [
+            "10.30.0.119.server"
+          ]
+        },
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "efew84zj1qj28f"
+        },
+        "definition": "SELECT DISTINCT host\nFROM seqam_fh_dortmund_project_emulate.cpu_load\nORDER BY host",
+        "multi": true,
+        "name": "Host",
+        "options": [],
+        "query": "SELECT DISTINCT host\nFROM seqam_fh_dortmund_project_emulate.cpu_load\nORDER BY host",
+        "refresh": 1,
+        "regex": "",
+        "regexApplyTo": "value",
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": [
+            "node-pool0-0.server"
+          ],
+          "value": [
+            "node-pool0-0.server"
+          ]
+        },
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "efew84zj1qj28f"
+        },
+        "definition": "SELECT DISTINCT host\nFROM seqam_fh_dortmund_project_emulate.cpu_load\nWHERE host IN ('node-pool0-0.server', 'node-pool0-1.server')\nORDER BY host",
+        "multi": true,
+        "name": "WFW_Host",
+        "options": [],
+        "query": "SELECT DISTINCT host\nFROM seqam_fh_dortmund_project_emulate.cpu_load\nWHERE host IN ('node-pool0-0.server', 'node-pool0-1.server')\nORDER BY host",
+        "refresh": 1,
+        "regex": "",
+        "regexApplyTo": "value",
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "500ms",
+      "1s",
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "timezone": "browser",
+  "title": "Placement Dashboard",
+  "uid": "adqjqpz",
+  "version": 20,
+  "weekStart": ""
+}

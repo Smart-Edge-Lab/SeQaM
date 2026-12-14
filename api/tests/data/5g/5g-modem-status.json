@@ -1,0 +1,44 @@
+{
+  "id": 3,
+  "jsonrpc": "2.0",
+  "result": {
+    "modems": [
+      {
+        "auto_switching": 0,
+        "simcard": {
+          "carrier": "5G-Net 5G-Net",
+          "mcc": "999",
+          "certification": false,
+          "status": 0,
+          "iccid": "89882000000000001870",
+          "mnc": "500",
+          "signal": {
+            "rsrq": -11,
+            "rsrp": -88,
+            "sinr": 25,
+            "mode": 5,
+            "strength": 4,
+            "network_type": "NR5G-SA"
+          }
+        },
+        "switch_status": 0,
+        "current_sim": "1",
+        "network": {
+          "status": 0,
+          "traffic_total": "278564942",
+          "ipv4": {
+            "gateway": "10.20.175.188",
+            "netmask": "255.255.255.248",
+            "dns": [
+              "10.20.1.10",
+              "8.8.4.4"
+            ],
+            "ip": "10.20.175.187"
+          }
+        },
+        "bus": "0001:01:00.0"
+      }
+    ],
+    "new_sms_count": 0
+  }
+}

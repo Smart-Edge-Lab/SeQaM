@@ -1,0 +1,54 @@
+{
+  "distributed": {
+    "ue": [
+      {
+        "name": "Mohan-Application-Client",
+        "component_type": "distributed_event_manager",
+        "port": 9002
+      },
+      {
+        "name": "Mohan-Load-Client-1",
+        "component_type": ["network_event_manager"],
+	"host": "10.20.230.44",
+        "port": [9001]
+      },
+      {
+        "name": "Mohan-Load-Client-2",
+        "component_type": ["network_event_manager"],
+	"host": "10.20.230.44",
+        "port": [9003]
+      }
+    ],
+    "server": [
+      {
+        "name": "Mohan-5G-Spy",
+        "component_type": "net_spy",
+        "port": 9001
+      },
+      {
+        "name": "Mohan-Application-Server",
+        "component_type": "distributed_event_manager",
+        "port": 9005
+      },
+      {
+        "name": "Mohan-Load-Server1",
+        "component_type": "network_event_manager",
+	"host": "10.20.174.190",
+        "port": 9005
+      },
+      {
+        "name": "Mohan-Load-Server2",
+        "component_type": "network_event_manager",
+	"host": "10.20.174.227",
+        "port": 9006
+      }
+    ],
+    "5g_ue": [
+	    {
+		    "name": "JR-5G",
+		    "host": "10.20.230.44",
+		    "port": 8000
+	    }
+    ]
+  }
+}

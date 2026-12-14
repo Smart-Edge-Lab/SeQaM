@@ -1,0 +1,46 @@
+{
+  "workload_id": "rome-server-deployment",
+  "workload_requirements": {
+    "cpu_cores": 8,
+    "memory_gb": 4
+  },
+  "optimization_criteria": "latency",
+  "platform_data": {
+    "available_platforms": [
+      {
+        "platform_id": "Padeborn-cluster",
+        "name": "Windcore NRW Padeborn",
+        "provider": "Windcore",
+        "location": "Paderborn",
+        "country": "Germany",
+        "region": "NRW",
+        "coordinates": {
+          "lat": 51.7261068,
+          "lon": 8.7958456
+        },
+        "hardware_reference": {
+          "cpu_cores": 16,
+          "ram_gb": 16,
+          "gpu_available": true
+        }
+      },
+      {
+        "platform_id": "Muenster-cluster",
+        "name": "Telekom Systems",
+        "provider": "DTAG",
+        "location": "Münster",
+        "country": "Germany",
+        "region": "NRW",
+        "coordinates": {
+          "lat": 51.9502678,
+          "lon": 7.6649917
+        },
+        "hardware_reference": {
+          "cpu_cores": 16,
+          "ram_gb": 16,
+          "gpu_available": true
+        }
+      }
+    ]
+  }
+}

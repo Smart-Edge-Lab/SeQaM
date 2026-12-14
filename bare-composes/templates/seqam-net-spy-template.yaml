@@ -1,0 +1,20 @@
+  seqam_net_spy_${SEQAM_DEVICE_NAME}:
+    image: ${SEQAM_NET_SPY_IMAGE_NAME}
+    container_name: seqam_net_spy_fh_dortmund_project_emulate_${SEQAM_DEVICE_NAME}
+    network_mode: host
+    pid: host
+    restart: unless-stopped
+    volumes:
+      - '/:/host:ro,rslave'
+    environment:
+      - API_HOST=${API_HOST}
+      - API_PORT=${API_PORT}
+#      - SEQAM_NET_SPY_NIC=enp0s25
+      - SEQAM_NET_SPY_NIC=enx00e04c680f9a
+      - SEQAM_NET_SPY_IP_DST=10.20.232.0/24
+      - SEQAM_NET_SPY_IP_SRC=10.20.232.0/24
+      - SEQAM_NET_SPY_NAME=${SEQAM_DEVICE_NAME}
+      - SHELL_SCRIPTS_DIR=/app
+#      - SEQAM_NET_SPY_MOCK=TRUE
+#      - SEQAM_NET_SPY_AS_SERVICE=TRUE
+      - SEQAM_DEVICE_CO2_RANK=${SEQAM_DEVICE_CO2_RANK}

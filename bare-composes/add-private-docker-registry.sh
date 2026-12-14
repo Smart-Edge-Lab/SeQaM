@@ -1,7 +1,7 @@
 #!/bin/bash -x
 
 cd "$(dirname "$0")" || exit $?
-export PRIVATE_DOCKER_REGISTRY=172.22.174.190:5000
+export PRIVATE_DOCKER_REGISTRY=Yuri-SQPlatform:5000
 DAEMON_SETTINGS_FILE=/etc/docker/daemon.json
 
 if [ -f $DAEMON_SETTINGS_FILE ]; then

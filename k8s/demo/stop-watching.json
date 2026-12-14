@@ -1,0 +1,29 @@
+{
+  "experiment_name": "stop watching",
+  "start_timestamp": 0,
+  "end_timestamp": 0,
+  "eventList": [
+    {
+      "command": "stop_watch src_device_type:server src_device_name:node-pool0-0",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:node-pool0-1 ",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:10.30.0.119 ",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:10.30.0.210 ",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:benchmark_client src_device_name:internal",
+      "executionTime": 0
+    }
+  ],
+  "execute_immediately": true
+}
+

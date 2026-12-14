@@ -19,5 +19,9 @@ Issues = "https://git.inf.fh-dortmund.de/01/smart-edge-lab/emulate-edge-diagnost
 
 [tool.pytest.ini_options]
 pythonpath = [
+  "../common/src",
   "src"
 ]
+
+[tool.mypy]
+mypy_path = "$MYPY_CONFIG_FILE_DIR/../common/src:$MYPY_CONFIG_FILE_DIR/src"

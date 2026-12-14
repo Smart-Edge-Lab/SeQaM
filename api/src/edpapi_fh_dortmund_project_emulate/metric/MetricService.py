@@ -1,8 +1,9 @@
 import abc
 from datetime import datetime
 
-from edpapi_fh_dortmund_project_emulate.metric.Cpu import Cpu, CpuLoad
+from seqam_data_fh_dortmund_project_emulate.cpu import Cpu, CpuLoad
 from edpapi_fh_dortmund_project_emulate.metric.Ram import Ram
+from seqam_data_fh_dortmund_project_emulate.memory import MemoryState
 from seqam_data_fh_dortmund_project_emulate.system_state import SystemState
 
 
@@ -44,12 +45,28 @@ class MetricService:
         """
 
     @abc.abstractmethod
-    def submit_host_metrics(self, system_state: SystemState) -> SystemState:
+    async def submit_host_metrics(self, system_state: SystemState) -> SystemState:
         """
         Saves the system metrics observation into a database
 
         :param system_state:
         :return:
+        """
+
+    @abc.abstractmethod
+    async def get_host_metrics(self, host: str | None, limit: int) -> list[SystemState]:
+        pass
+
+    @abc.abstractmethod
+    def get_host_metrics_in_time_range(self, host: str | None, start_time: int, end_time: int) -> list[SystemState]:
+        """
+        Get 'host' metrics in time range.
+        If host is None, return metrics for all hosts
+
+        :param host: optional host name
+        :param start_time: begin of the time range
+        :param end_time: end of the time range
+        :return: metrics observations
         """
 
     @abc.abstractmethod
@@ -74,6 +91,27 @@ class MetricService:
         :return: Time seria of memory amount in the requested time range
         """
 
+    @abc.abstractmethod
+    def save_cpu_load(self, host: str, time: float, cpu_loads: list[CpuLoad]) -> None:
+        """
+        Save per core cpu load metrics to db
+
+        :param host: host where the metric was collected
+        :param time: time when the metric was collected
+        :param cpu_loads: list of cpu loads per core
+        :return:
+        """
+
+    @abc.abstractmethod
+    def save_memory_load(self, host: str, time: float, memory_state: MemoryState) -> None:
+        """
+        Save memory state metrics into db
+
+        :param host: host where the metric was collected
+        :param time: time when the metric was collected
+        :param memory_state: available and total memory in bytes
+        :return:
+        """
 
 def build_cpu_usage(t0: float, t1: float, cpu_t0: dict[int, float], cpu_t1: dict[int, float]) -> Cpu:
     """
@@ -88,7 +126,8 @@ def build_cpu_usage(t0: float, t1: float, cpu_t0: dict[int, float], cpu_t1: dict
     cpu_load = [
         CpuLoad(
             core=r[0],
-            percentage=(
+            percentage=max(
+                0.0,
                 1 - (cpu_t1[r[0]] - r[1]) / (t1 - t0)
             ) * 100.0 if t1 > t0 else 0.0
         ) for r in sorted(cpu_t0.items())

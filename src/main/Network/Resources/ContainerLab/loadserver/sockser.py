@@ -3,7 +3,7 @@
 #import io
 
 # Server configuration
-#HOST = '172.22.174.198'  # Server's IP address
+#HOST = '10.20.174.198'  # Server's IP address
 #PORT = 8080        # Port to listen on
 
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -36,7 +36,7 @@ class ImageReceiver(BaseHTTPRequestHandler):
             self.wfile.write(b'Invalid Content-Type')
 
 def run_server(port=8080):
-    #server_address = ('172.22.174.198', port)
+    #server_address = ('10.20.174.198', port)
     server_address = ('', port)
     httpd = HTTPServer(server_address, ImageReceiver)
     print(f'Starting server on  {server_address} port  {port}')

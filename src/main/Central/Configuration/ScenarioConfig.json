@@ -1,91 +1,53 @@
 {
-    "distributed":
-    {
-        "ue":[
-            {
-                "name": "ue001",
-                "description": "test ue",
-                "port": 9001,
-                "host": "192.168.122.38",
-                "ssh_port": 2222,
-                "ssh_user": "user",
-                "paths":[
-                   {
-                      "event":{
-                         "endpoint":"/event/"
-                      },
-                      "cpu_load":{
-                        "endpoint":"/event/stress/cpu_load"
-                     },
-                     "memory_load":{
-                       "endpoint":"/event/stress/memory_load"
-                    }
-                   }
-                ]
-            },
-            {
-                "name": "load-client",
-                "host": "192.168.122.121",
-                "port": 9002,
-                "paths": [
-                   {
-                     "network_load":{
-                       "endpoint":"/event/network/load"
-                    }
-                   }
-                ]
-            }
-        ],
-        "server":[
-            {
-                "name":"svr101",
-                "description":"test server",
-                "port":9001,
-                "host":"172.22.174.157",
-                "paths":[
-                   {
-                      "event":{
-                         "endpoint":"/event/"
-                      },
-                      "cpu_load":{
-                        "endpoint":"/event/stress/cpu_load"
-                     },
-                     "memory_load":{
-                       "endpoint":"/event/stress/memory_load"
-                    }
-                   }
-                ]
-            },
-            {
-                "name": "load-server",
-                "host": "192.168.122.44",
-                "port": 9002,
-                "paths":[
-                   {
-                     "network_load":{
-                       "endpoint":"/event/network/load"
-                    }
-                   }
-                ]
-            }
-        ],
-        "router":[
-         {
-             "name":"ntw_agent",
-             "description":"endpoint of the agent that runs in the same network emulator VM. The name is hardcoded",
-             "port": 8887,
-             "host":"172.22.174.175",
-             "paths":[
-                {
-                   "network_bandwidth":{
-                      "endpoint":"/event/network/bandwidth"
-                   },
-                   "network_load":{
-                     "endpoint":"/event/network/load"
-                  }
-                }
-             ]
-         }
-      ]
-    }
+  "distributed": {
+    "ue": [
+      {
+        "name": "client",
+        "component_type": "distributed_event_manager",
+        "port": 9011
+      },
+      {
+        "name": "load-client",
+        "component_type": ["network_event_manager", "distributed_event_manager"],
+	"host": "192.168.1.1",
+        "port": [9012, 9001]
+      }
+    ],
+    "server": [
+      {
+        "name": "server1",
+        "component_type": ["distributed_event_manager", "benchmark_agent"],
+        "port": [9001, 9002],
+        "co2_rank": 0.0
+      },
+      {
+        "name": "server2",
+        "component_type": "distributed_event_manager",
+        "port": 9002,
+        "co2_rank": 0.6
+      },
+      {
+        "name": "load-server",
+        "component_type": "network_event_manager",
+        "port": 9003
+      }
+    ],
+    "router": [
+      {
+        "name": "router1",
+        "description": "A Cisco router",
+        "host": "10.20.228.111",
+        "vendor": "cisco",
+        "sampling_interval": 1000,
+        "emulate": true
+      },
+      {
+        "name": "demo",
+        "description": "Another vendor router",
+        "host": "10.0.0.1",
+        "vendor": "mikrotik",
+        "emulate": true
+      }
+    ]
+  }
 }

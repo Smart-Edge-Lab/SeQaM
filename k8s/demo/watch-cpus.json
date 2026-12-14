@@ -1,0 +1,28 @@
+{
+  "experiment_name": "watch devices",
+  "start_timestamp": 0,
+  "end_timestamp": 0,
+  "eventList": [
+    {
+      "command": "watch_device src_device_type:benchmark_client src_device_name:internal interval:1000",
+      "executionTime": 0
+    },
+    {
+      "command": "watch_device src_device_type:server src_device_name:node-pool0-0 interval:1000 metrics:cpu_state.cpu",
+      "executionTime": 0
+    },
+    {
+      "command": "watch_device src_device_type:server src_device_name:node-pool0-1 interval:1000 metrics:cpu_state.cpu",
+      "executionTime": 0
+    },
+    {
+      "command": "watch_device src_device_type:server src_device_name:10.30.0.119 interval:1000 metrics:cpu_state.cpu",
+      "executionTime": 0
+    },
+    {
+      "command": "watch_device src_device_type:server src_device_name:10.30.0.210 interval:1000 metrics:cpu_state.cpu",
+      "executionTime": 0
+    }
+  ],
+  "execute_immediately": true
+}

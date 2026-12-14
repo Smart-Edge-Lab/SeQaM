@@ -1,6 +1,10 @@
 _build
 public
 *.pyc
+
+# Local secrets — copy .env.example to .env and fill in real values.
+/.env
+/scripts/.glab-token
 *.vscode
 *.code-workspace
 .vscode/
@@ -16,4 +20,28 @@ iperfLog.txt
 /bare-composes/seqam-central/
 /bare-composes/seqam-distributed-event-manager/
 /bare-composes/seqam-network-event-manager/
+/bare-composes/seqam-net-spy/
+/bare-composes/seqam-docker-compose-tree/
 /common/dist/
+/scripts/*.png
+__pycache__/
+
+/autoinstall/kvm/mnt/
+/autoinstall/kvm/machine-ips.txt
+/autoinstall/kvm/www/user-data
+/autoinstall/kvm/*.iso
+/autoinstall/kvm/*.img
+/autoinstall/kvm/config.sh
+/autoinstall/kvm/rome-demo.config.sh
+src/main/Network/seqam-net-spy/config.sh
+/k8s/nohup.out
+/scripts/cache/
+
+# Credentials and site-specific access data: keep them local, never commit them.
+/k8s/.docker-config.json
+/k8s/*kubeconfig*.yaml
+/k8s/*kubeconfig*.sh
+/k8s/*.k3s.yaml
+/k8s/*.k3s.sh
+/k8s/ssh-config
+/tickets/k8s-deployment.yaml

@@ -1,0 +1,36 @@
+{
+  "experiment_name": "stop all",
+  "start_timestamp": 0,
+  "end_timestamp": 0,
+  "eventList": [
+    {
+      "command": "stop_watch src_device_type:benchmark_client src_device_name:external",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:jetson1",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:jetson2",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:jetson3",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:jetson4",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:fast-control-loop-k8s-master1",
+      "executionTime": 0
+    },
+    {
+      "command": "stop_watch src_device_type:server src_device_name:fast-control-loop-k8s-master2",
+      "executionTime": 0
+    }
+  ],
+  "execute_immediately": true
+}

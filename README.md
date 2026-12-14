@@ -15,6 +15,20 @@ The Service Quality Manager (SeQaM) is a tool developed to facilitate end-to-end
 
 For all the information about SeQaM, please refer to our [WIKI](https://github.com/Smart-Edge-Lab/SeQaM/wiki).
 
+## Installation
+
+One script installs the whole platform on Ubuntu: SigNoz, the SeQaM central services and the agents on your devices.
+
+```bash
+git clone https://github.com/Smart-Edge-Lab/SeQaM.git
+cd SeQaM
+./install.sh --scenario my-scenario.json
+```
+
+See [INSTALL.md](INSTALL.md) for the requirements, the scenario file and a test setup on KVM virtual machines. The
+container images are published on Docker Hub under [smartedgefhdo](https://hub.docker.com/u/smartedgefhdo). The
+specification of the platform is [seqam-specification.md](seqam-specification.md).
+
 
 ## Acknowledgment
 

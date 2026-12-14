@@ -1,0 +1,11 @@
+services:
+  small_benchmarking_client_fh_dortmund_project_emulate:
+    build:
+      context: ..
+      dockerfile: small_benchmarking_client_fh_dortmund_project_emulate/Dockerfile
+      args:
+        - VERSION=${VERSION}
+    image: fh-dortmund/small_benchmarking_client_fh_dortmund_project_emulate:${VERSION}
+    environment:
+      - API_HOST=${API_HOST}
+      - API_PORT=${API_PORT}

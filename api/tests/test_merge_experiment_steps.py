@@ -1,6 +1,6 @@
 import unittest
 
-from edpapi_fh_dortmund_project_emulate.experiment.experiment import ExperimentStatistics
+from seqam_data_fh_dortmund_project_emulate.experiment import ExperimentStatistics
 from edpapi_fh_dortmund_project_emulate.experiment.merge_utils import merge_experiment_steps
 
 

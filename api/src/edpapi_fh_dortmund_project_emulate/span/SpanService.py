@@ -1,10 +1,24 @@
 import abc
 from typing import List
 
-from edpapi_fh_dortmund_project_emulate.span.Span import Span, SpanStatistics
+from seqam_data_fh_dortmund_project_emulate.span import SpanStatistics, Span
 
 
 class SpanService:
+
+    @abc.abstractmethod
+    def save_span(self, span: Span) -> None:
+        """
+        Save a span
+        :param span: span to save
+        :return:
+        """
+
+    async def setup(self) -> None:
+        """
+        Setup the service (e.g. start consumers)
+        :return:
+        """
 
     @abc.abstractmethod
     def get_spans(
@@ -33,6 +47,24 @@ class SpanService:
                 "duration": 34729
               }
             ]
+        """
+
+    @abc.abstractmethod
+    def get_span_names(
+        self,
+        app_name: str,
+        limit: int | None = None,
+        start_time: int | None = None,
+        duration: int | None = None,
+    ) -> list[str]:
+        """
+        Get span names for given app `app_name`
+
+        :param app_name:
+        :param limit:
+        :param start_time:
+        :param duration:
+        :return:
         """
 
     @abc.abstractmethod

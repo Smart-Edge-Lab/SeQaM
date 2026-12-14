@@ -1,11 +1,10 @@
 import abc
-from typing import List
 
 
 class ApplicationService:
 
     @abc.abstractmethod
-    def get_apps(self) -> List[str]:
+    def get_apps(self) -> list[str]:
         """
         Gets list of monitored application(service) names
 

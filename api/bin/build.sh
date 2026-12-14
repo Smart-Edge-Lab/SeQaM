@@ -13,7 +13,7 @@ cd "$(dirname "$0")" || exit $?
 ./fast-build.sh || exit $?
 
 cd ../../src/main/Central/build || exit $?
-export SEQAM_SKIP_MIGRATIONS=TRUE
+export SEQAM_SKIP_MIGRATIONS=FALSE
 docker compose up -d --remove-orphans || exit $?
 sleep $HEALTH_CHECK_DELAY
 check_central_components_health
@@ -22,7 +22,7 @@ docker compose down
 
 cd ../..
 
-cd Distributed/Modules/EventManager || exit $?
+cd Distributed/DistributedModules/EventManager || exit $?
 docker compose -f ./docker-compose.yml up -d --remove-orphans || exit $?
 sleep $HEALTH_CHECK_DELAY
 check_health distributed_event_manager ${DISTRIBUTED_EVENT_MANAGER_PORT}
@@ -30,7 +30,7 @@ docker compose -f ./docker-compose.yml down
 
 cd ../../..
 
-cd Network/Modules/EventManager || exit $?
+cd Network/NetworkModules/EventManager || exit $?
 docker compose up -d --remove-orphans || exit $?
 sleep $HEALTH_CHECK_DELAY
 check_health network_event_manager ${NETWORK_EVENT_MANAGER_PORT}

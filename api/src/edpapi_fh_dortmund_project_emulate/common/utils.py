@@ -9,3 +9,7 @@ def abort(http_status: int, message: str) -> None:
 
 def trim_sql(sql: str) -> str:
     return re.sub(r'\s+', ' ', sql).strip()
+
+
+def get_last_octet(bind_oid: str) -> int:
+    return int(bind_oid.split('.')[-1])

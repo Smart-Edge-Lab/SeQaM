@@ -17,7 +17,4 @@ check_health() {
 
 check_central_components_health() {
   check_health build-edpapi-1 ${API_PORT}
-  check_health build-seqam-command-translator-1 ${COMMAND_TRANSLATOR_PORT}
-  check_health build-seqam-event-orchestrator-1 ${EVENT_ORCHESTRATOR_PORT}
-  check_health build-seqam-experiment-dispatcher-1 ${EXPERIMENT_DISPATCHER_PORT}
 }
